@@ -49,4 +49,7 @@ const scan = [['Website', '69.2'], ['SEO', '56.4'], ['Brand & content', '80.0'],
   :global(.anim) .flow i{transition:clip-path .5s calc(.4s + var(--i)*.12s);clip-path:inset(-30px -10px 0)}:global(.anim) .pan:not(.in) .flow i{clip-path:inset(100% -10px 0)}
   @media(max-width:920px){.story{grid-template-columns:1fr}.side{position:static}.side ol{display:none}.pan{min-height:0;padding:52px 14px 28px}}
   @media(max-width:480px){.led li{grid-template-columns:1fr auto;gap:0 12px}.led li span{grid-row:2;grid-column:1/-1}.flow{gap:4px}.flow i b,.flow span{font-size:12px;letter-spacing:-.03em}.hd{flex-wrap:wrap}}
+  .url span{flex:1}.url em,.scan li b,.led em{flex:none}.ba div{gap:12px}.ba span,.ba b{flex:none}
+  @media(max-width:480px){.url{gap:8px;padding:12px 10px;font-size:14px}.url :global(svg){flex:none;width:18px}}
+  @media(max-width:374px){.url em,.flow div:not(:first-child):not(:last-child) span{display:none}}
 </style>

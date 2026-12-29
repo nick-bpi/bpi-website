@@ -20,7 +20,7 @@ const list = channels.filter((x) => x.status !== 'hidden');
 <script>
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('#ex [role=tab]')];
   const pick = (t: HTMLButtonElement) => tabs.forEach((b) => { const on = b === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')!)!.hidden = !on; });
-  tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); } }); });
+  tabs.forEach((t, i) => { t.addEventListener('click', () => { pick(t); const r = t.parentElement!; r.scrollTo({ left: t.offsetLeft - r.offsetLeft - (r.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' }); }); t.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); } }); });
   // Links such as /features/#channel-seo open that channel.
   const fromHash = () => { const t = tabs.find((b) => location.hash === '#channel-' + b.dataset.slug); if (!t) return; pick(t); t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' }); document.getElementById('channels')!.scrollIntoView({ behavior: 'instant' }); };
   addEventListener('hashchange', fromHash); fromHash();

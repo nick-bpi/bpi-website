@@ -35,4 +35,5 @@ const [a, b] = home.hero.title.split(/(?<=\.)\s/);
   small{position:absolute;bottom:12px;font-size:13px;line-height:1;color:var(--warn);font-weight:500}
   @media(min-width:900px){:global(.anim) .stage{animation:lift 1s .1s cubic-bezier(.2,.7,.2,1) both}}@keyframes lift{from{transform:translateY(60px) rotateX(9deg)}}
   @media(max-width:900px){.wall{grid-template-columns:repeat(3,1fr)}}@media(max-width:480px){.wall{grid-template-columns:1fr 1fr}.wall li{min-height:128px}}
+  @media(max-width:480px){.acts a{flex:1 1 150px;padding-inline:12px}}
 </style>

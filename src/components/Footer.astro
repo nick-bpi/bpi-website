@@ -41,6 +41,6 @@ const cols = [
   .end{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--muted)}
   .end ul{display:flex;flex-wrap:wrap;gap:0 24px}.end a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}
   .draft{grid-column:1/-1}
-  @media(max-width:1080px){.foot{grid-template-columns:1fr}.br p{max-width:46ch}}
-  @media(max-width:700px){nav{grid-template-columns:1fr 1fr;gap:32px 24px}nav a{min-height:44px}}
+  @media(max-width:1100px){nav a{min-height:44px}.foot{grid-template-columns:1fr}.br p{max-width:46ch}}
+  @media(max-width:700px){nav{grid-template-columns:1fr 1fr;gap:32px 24px;grid-template-rows:auto 1fr}nav>div:first-child{grid-row:span 2}}
 </style>

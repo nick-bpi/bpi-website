@@ -7,7 +7,7 @@
   "company": { "legalName": "", "address": "", "email": "hello@breakpointintel.com", "phone": "" },
   "social": [
     { "name": "LinkedIn", "url": "" },
-    { "name": "Instagram", "url": "" },
+    { "name": "Instagram", "url": "https://www.instagram.com/breakpointintel/" },
     { "name": "Facebook", "url": "" },
     { "name": "X", "url": "" }
   ]

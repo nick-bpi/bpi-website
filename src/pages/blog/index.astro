@@ -29,4 +29,5 @@ const topics = ['All', ...new Set(posts.map((p) => p.data.topic))];
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
   @media(min-width:901px){.grid:not(.f) :global(.pc:first-child){grid-column:1/-1;display:grid;grid-template-columns:7fr 5fr}.grid:not(.f) :global(.pc:first-child .c){padding:12px;min-height:420px}.grid:not(.f) :global(.pc:first-child .t){align-content:center;gap:16px;padding:32px 40px}.grid:not(.f) :global(.pc:first-child h2){font-size:clamp(30px,3vw,42px);letter-spacing:-.036em;line-height:1.08}.grid:not(.f) :global(.pc:first-child .d){font-size:18px}.grid:not(.f) :global(.pc:first-child .map){zoom:1.35}}
   @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:640px){.grid{grid-template-columns:1fr}.seg{justify-self:stretch}.seg button{padding:0 12px;font-size:14px}}
+  @media(max-width:520px){.seg{display:grid;grid-template-columns:1fr 1fr}.seg button{padding:0 4px}}@media(max-width:374px){.seg button{font-size:13px}}
 </style>
