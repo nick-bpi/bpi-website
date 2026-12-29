@@ -1,0 +1,38 @@
+---
+import home from '../content/home.json';
+import site from '../content/site.json';
+import channels from '../content/channels.json';
+import Logos from './Logos.astro';
+import App from './App.astro';
+import Icon from './Icon.astro';
+const status = Object.fromEntries(channels.map((c) => [c.name, c.status]));
+const [a, b] = home.hero.title.split(/(?<=\.)\s/);
+---
+<section class="hero">
+  <canvas data-waves aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eye"><i></i>{home.hero.eyebrow}</p>
+    <h1>{a} <span>{b}</span></h1>
+    <p class="sub">{home.hero.text}</p>
+    <div class="acts"><a class="btn" href="/book-a-demo/">{site.mainButton}</a><a class="btn quiet" href="#how">{home.hero.secondary}</a></div>
+    <div class="stage"><App /></div>
+    <p class="hint">Click around. This is a sample business.</p>
+  </div>
+</section>
+<Logos />
+<section class="wrap"><ul class="wall" aria-label="What BPI covers">{home.hero.channels.filter(([, n]) => status[n] !== 'hidden').map(([label, n]) => <li><Icon n={n} /><span>{label}</span>{status[n] === 'soon' && <small>Coming soon</small>}</li>)}</ul></section>
+<style>
+  .hero{position:relative;text-align:center;margin-top:-108px;padding-top:108px;background:linear-gradient(#fff 0,#F1F5F3 34%,#D9E6E1 72%,#fff 100%);overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;mask-image:radial-gradient(min(560px,60vw) 330px at 50% 400px,#0002 35%,#000 100%)}
+  .wrap{position:relative}
+  .eye{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(28px,5vh,60px);padding:6px 14px;border-radius:99px;background:#ffffffb3;border:1px solid var(--line);font-size:14px;font-weight:500}.eye i{width:7px;height:7px;border-radius:50%;background:var(--action);box-shadow:0 0 0 4px #48655f26}
+  h1{font-size:clamp(38px,5.700vw,78px);line-height:1.02;letter-spacing:-.042em;font-weight:600;margin:22px auto 0;max-width:1100px}h1 span{color:#5D7A73;display:block}
+  .sub{font-size:clamp(17px,1.400vw,20px);line-height:1.5;color:#4c5954;max-width:60ch;margin:22px auto 0;text-wrap:balance}
+  .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+  .stage{margin-top:clamp(44px,6vw,76px);perspective:2000px}.hint{font-size:14px;color:#4c5954;padding-block:22px 56px}
+  .wall{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-width:1px 0 0 1px}
+  .wall li{position:relative;display:grid;justify-items:center;align-content:center;gap:10px;min-height:140px;padding:16px 8px 26px;border:1px solid var(--line);border-width:0 1px 1px 0;font-weight:500;font-size:15px;text-align:center;line-height:1.3;transition:background .2s}.wall li:hover{background:var(--canvas)}.wall :global(svg){color:var(--action)}
+  small{position:absolute;bottom:12px;font-size:13px;line-height:1;color:var(--warn);font-weight:500}
+  @media(min-width:900px){:global(.anim) .stage{animation:lift 1s .1s cubic-bezier(.2,.7,.2,1) both}}@keyframes lift{from{transform:translateY(60px) rotateX(9deg)}}
+  @media(max-width:900px){.wall{grid-template-columns:repeat(3,1fr)}}@media(max-width:480px){.wall{grid-template-columns:1fr 1fr}.wall li{min-height:128px}}
+</style>

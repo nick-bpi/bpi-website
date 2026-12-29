@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import c from '../content/help.json';
+import faqs from '../content/faqs.json';
+import pricing from '../content/pricing.json';
+import site from '../content/site.json';
+// "source" groups reuse the answers from the home and pricing pages, so each answer is written once.
+const src = { faqs, pricing: pricing.faqs };
+const groups = c.groups.map((g) => ({ ...g, items: g.source ? src[g.source] : g.items }));
+const mail = site.company.email;
+---
+<Base title={c.metaTitle} description={c.metaDescription}>
+  <PageHero title={c.title} text={c.text}>
+    <div class="find" id="find" hidden><label class="sr" for="q">{c.searchLabel}</label><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" /></svg><input id="q" type="search" placeholder={c.searchHint} autocomplete="off" /></div>
+  </PageHero>
+  <div class="wrap g">
+    <nav aria-label="Help topics"><b>Topics</b>{groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}</nav>
+    <div class="qs">
+      <p id="res" role="status"></p>
+      {groups.map((g) => <section id={g.id}><h2>{g.title}</h2>{g.items.map((x) => <details><summary>{x.q}</summary><p>{x.a}</p></details>)}</section>)}
+      <aside><div><h2>{c.contactTitle}</h2><p>{c.contactText}</p>{mail && <p>Already a customer? Email <a href={`mailto:${mail}`}>{mail}</a>.</p>}</div><a class="btn" href="/book-a-demo/">{site.mainButton}</a></aside>
+      {site.showDraftNotes && !mail && <p class="draft">{c.draftNote}</p>}
+    </div>
+  </div>
+</Base>
+<script>
+  const q = document.getElementById('q') as HTMLInputElement, res = document.getElementById('res')!, secs = [...document.querySelectorAll<HTMLElement>('.qs section')];
+  document.getElementById('find')!.hidden = false; // The search needs JavaScript, so it only shows when it works.
+  const norm = (s: string) => s.toLowerCase().replace(/[’']/g, '');
+  const run = () => {
+    const words = norm(q.value).split(/\s+/).filter(Boolean); let n = 0;
+    secs.forEach((s) => { let k = 0; s.querySelectorAll('details').forEach((d) => { const hit = words.every((w) => norm(d.textContent!).includes(w)); d.hidden = !hit; if (hit) k++; }); s.hidden = !k; n += k; });
+    res.textContent = !words.length ? '' : n ? `${n} ${n === 1 ? 'answer' : 'answers'} for "${q.value.trim()}"` : `No answers for "${q.value.trim()}". Try a shorter word, or ask us below.`;
+  };
+  q.addEventListener('input', run);
+  // A topic link clears the search first, so its section is never hidden.
+  document.querySelectorAll('.g nav a').forEach((a) => a.addEventListener('click', () => { if (q.value) { q.value = ''; run(); } }));
+</script>
+<style>
+  .find{position:relative;width:min(560px,100%);margin-top:8px}.find svg{position:absolute;left:18px;top:50%;translate:0 -50%;color:var(--action);pointer-events:none}
+  .find input{width:100%;min-height:58px;padding:0 18px 0 52px;border:1px solid #82918B;border-radius:12px;background:#fff;font-size:17px;box-shadow:0 20px 40px -24px #26332f59}.find input::placeholder{color:var(--muted);opacity:1}.find input:focus{outline:2px solid var(--action);outline-offset:0}
+  .g{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;padding-bottom:var(--sec)}
+  nav{position:sticky;top:108px;display:grid;gap:2px}nav b{font-weight:600;padding:0 12px 8px}nav a{display:flex;align-items:center;min-height:44px;padding:6px 12px;border-radius:8px;color:#4c5954;text-decoration:none;line-height:1.35}nav a:hover{background:var(--soft);color:var(--ink)}
+  .qs{max-width:780px}section+section{margin-top:56px}h2{font-size:clamp(24px,2.200vw,30px);letter-spacing:-.028em;line-height:1.15}section h2{margin-bottom:16px}
+  #res{font-weight:500}#res:not(:empty){margin-bottom:28px}
+  details{border-bottom:1px solid var(--line)}h2+details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:17px;letter-spacing:-.01em;padding:20px 48px 20px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+  summary::before,summary::after{content:'';position:absolute;right:8px;top:50%;width:14px;height:1.500px;background:var(--action);transition:transform .2s}summary::after{transform:rotate(90deg)}[open] summary::after{transform:none}details p{padding:0 48px 24px 0;color:var(--muted);max-width:62ch}
+  aside{margin-top:64px;padding:clamp(24px,3vw,36px);border-radius:16px;background:linear-gradient(120deg,#EDF3F0 30%,#D3E2DC);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px}aside p{margin-top:8px;color:#3f4c47;max-width:44ch}aside .btn{flex:none}.draft{margin-top:16px}
+  @media(max-width:900px){.g{grid-template-columns:1fr}nav{position:static;grid-template-columns:1fr 1fr}nav b{grid-column:1/-1}}@media(max-width:560px){nav{grid-template-columns:1fr}aside{flex-direction:column;align-items:start}}
+</style>

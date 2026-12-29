@@ -1,0 +1,52 @@
+---
+import home from '../content/home.json';
+import s from '../content/sample.json';
+import Icon from './Icon.astro';
+const st = home.how.steps, w = s.why.month;
+const scan = [['Website', '69.2'], ['SEO', '56.4'], ['Brand & content', '80.0'], ['Reputation', '75.0'], ['CRM & sales', '72.4']];
+---
+<div class="story">
+  <div class="side"><h2>{home.how.title}</h2><ol>{st.map((x, i) => <li data-s={i} class={i ? '' : 'on'}><a href={`#step-${i}`}><b>{x.name}</b><span>{x.text}</span></a></li>)}</ol><a class="more" href="/how-it-works/">See every step</a></div>
+  <div class="pans">
+    <div class="pan" id="step-0" data-a><span class="tag sm">Sample</span><div class="ui scan">
+      <div class="url"><Icon n="SEO" /><span>saltmarshco.example</span><em>Checked</em></div>
+      <ul class="num">{scan.map(([a, v], i) => <li style={`--i:${i}`}><Icon n={a} /><span>{a}</span><b>{v}</b></li>)}</ul>
+      <div class="tot"><span>BPI score</span><b class="num" data-count>70.6</b></div></div></div>
+    <div class="pan" id="step-1" data-a><span class="tag sm">Sample</span><div class="ui led num">
+      <p class="hd"><b>Why it moved</b><span>Last 30 days</span></p>
+      <div class="flow">{[['64.4', 0, 64.4, 'Nov 23'], ['+2.5', 64.4, 2.5, 'SEO'], ['+1.5', 66.9, 1.5, 'Website'], ['+1.0', 68.4, 1, 'CRM'], ['−1.1', 68.3, 1.1, 'Reviews'], ['+2.3', 68.3, 2.3, 'New'], ['70.6', 0, 70.6, 'Dec 23']].map(([l, from, len, n], i) => { const y = (v) => Math.max(0, (v - 62) / 10 * 100), b = y(from), t = y(from + len); return <div style={`--i:${i}`}><i class={i === 0 || i === 6 ? 'e' : l[0] === '−' ? 'm' : i === 5 ? 'n' : ''} style={`bottom:${b}%;height:${t - b}%`}><b>{l}</b></i><span>{n}</span></div>; })}</div>
+      <ul>{w.rows.map(([a, v, t]) => <li><b>{a}</b><span>{t}</span><em class={v[0] === '+' ? 'up' : 'down'}>{v}</em></li>)}</ul></div></div>
+    <div class="pan" id="step-2" data-a><span class="tag sm">Sample</span><div class="ui act">
+      <p class="hd"><b>Make your main service easy to find</b><span class="num">+6.7 at most</span></p>
+      <p class="ev"><b>Evidence</b> At most points checked east of you, you are not in the top 10 for "your service near me".</p>
+      <ol>{['Publish a page for your main service', 'Link it from your home page and Google profile', 'Compare the map after four weekly checks'].map((t, i) => <li style={`--i:${i}`}><i></i>{t}</li>)}</ol>
+      <div class="as"><i>M</i><span>Maya</span><span>Due Jan 6</span></div></div>
+      <div class="ui ba num"><p>SEO, after a finished fix</p><div><span>46.4</span><svg viewBox="0 0 90 30" aria-hidden="true"><path d="M2 26h38c8 0 8-20 16-20h32" fill="none" stroke="#48655F" stroke-width="2.500" stroke-linecap="round"/></svg><b>56.4</b></div></div></div>
+  </div>
+</div>
+<script>
+  const items = [...document.querySelectorAll<HTMLElement>('.story [data-s]')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) items.forEach((x) => x.classList.toggle('on', 'step-' + x.dataset.s === e.target.id)); }), { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('.story .pan').forEach((p) => io.observe(p));
+</script>
+<style>
+  .story{display:grid;grid-template-columns:4fr 7fr;gap:clamp(32px,6vw,88px)}
+  .side{position:sticky;top:124px;align-self:start}.side ol{margin-top:36px}.side li{border-left:2px solid var(--line);transition:border-color .3s}.side li a{display:block;padding:14px 0 14px 22px;text-decoration:none;color:var(--muted)}.side b{display:block;font-size:20px;font-weight:600;letter-spacing:-.015em}.side a span{display:block;opacity:.0;max-height:0;overflow:hidden;transition:opacity .3s,max-height .3s}.side .on{border-color:var(--action)}.side .on b{color:var(--ink)}.side .on a span{opacity:1;max-height:80px}
+  .more{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;font-weight:600}
+  .pans{display:grid;gap:24px}.pan{position:relative;grid-template-columns:100%;min-height:540px;border-radius:20px;border:1px solid var(--line);display:grid;place-content:center;justify-items:center;gap:16px;padding:32px;scroll-margin-top:110px;overflow:hidden;background:radial-gradient(circle at 1px 1px,#48655f38 1px,#0000 1.200px) 0 0/18px 18px,radial-gradient(90% 90% at 85% 0,#C9DBD4,#0000 70%),radial-gradient(80% 80% at 0 100%,#DCE8E3,#0000 70%),#F5F7F6}
+  .ui{width:min(460px,100%);background:#fff;border-radius:16px;border:1px solid var(--line);box-shadow:0 30px 60px -20px #26332f3d,0 8px 20px -8px #26332f1a;padding:20px;font-size:15px;line-height:1.4}
+  .sm{position:absolute;right:14px;top:14px;background:#fff}
+  .url{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:500}.url :global(svg){color:var(--muted)}.url em{margin-left:auto;font-style:normal;font-size:13px;color:var(--action);background:var(--soft);border-radius:99px;padding:3px 10px}
+  .scan ul{margin-top:8px}.scan li{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}.scan li :global(svg){color:var(--action);width:20px}.scan li b{margin-left:auto;font-weight:600}.tot{display:flex;justify-content:space-between;align-items:center;padding:14px 4px 0;font-weight:600}.tot b{font-size:52px;letter-spacing:-.05em;line-height:1;font-weight:600}
+  .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.hd b{font-weight:600;font-size:17px}.hd span{color:var(--muted);font-size:14px;white-space:nowrap}
+  .led{width:min(540px,100%)}.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:190px;margin-top:26px;padding-bottom:26px}.flow div{position:relative}.flow i{position:absolute;left:0;right:0;border-radius:5px;background:var(--sage);font-style:normal;min-height:3px}.flow .e{background:linear-gradient(#48655F 40%,#48655f00)}.flow .m{background:var(--down)}.flow .n{background:repeating-linear-gradient(135deg,#BDCEC9 0 4px,#E8F0ED 4px 8px)}.flow i b{position:absolute;bottom:calc(100% + 3px);left:-6px;right:-6px;text-align:center;font-size:13px;font-weight:600}.flow span{position:absolute;top:calc(100% + 6px);left:-8px;right:-8px;text-align:center;font-size:13px;color:var(--muted)}
+  .led ul{margin-top:12px}.led li{display:grid;grid-template-columns:104px 1fr auto;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.led li b{font-weight:600}.led li span{color:var(--muted)}.led em{font-style:normal;font-weight:600}
+  .ev{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--canvas);font-size:14px;color:#4c5954}.ev b{display:block;color:var(--ink);font-weight:600}.act ol{margin-top:10px}.act li{display:flex;gap:12px;padding:10px 0;align-items:center}.act li i{width:18px;height:18px;border-radius:6px;border:1.500px solid var(--sage);flex:none}
+  .as{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);margin-top:8px;padding-top:14px;font-size:14px}.as i{width:26px;height:26px;border-radius:50%;background:var(--action);color:#fff;display:grid;place-content:center;font-style:normal;font-size:13px;font-weight:600}.as span:last-child{margin-left:auto;color:var(--muted)}
+  .ba{padding:14px 20px}.ba p{color:var(--muted);font-size:14px}.ba div{display:flex;align-items:center;justify-content:space-between;font-size:28px;letter-spacing:-.04em}.ba span{color:var(--muted)}.ba svg{width:120px}.ba b{font-weight:600}
+  :global(.anim) .ui{transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}:global(.anim) .pan:not(.in) .ui{opacity:0;transform:translateY(40px) scale(.97)}:global(.anim) .ui+.ui{transition-delay:.25s}
+  :global(.anim) .scan li b,:global(.anim) .act li{transition:opacity .4s calc(.5s + var(--i)*.14s)}:global(.anim) .pan:not(.in) .scan li b,:global(.anim) .pan:not(.in) .act li{opacity:0}
+  :global(.anim) .flow i{transition:clip-path .5s calc(.4s + var(--i)*.12s);clip-path:inset(-30px -10px 0)}:global(.anim) .pan:not(.in) .flow i{clip-path:inset(100% -10px 0)}
+  @media(max-width:920px){.story{grid-template-columns:1fr}.side{position:static}.side ol{display:none}.pan{min-height:0;padding:52px 14px 28px}}
+  @media(max-width:480px){.led li{grid-template-columns:1fr auto;gap:0 12px}.led li span{grid-row:2;grid-column:1/-1}.flow{gap:4px}.flow i b,.flow span{font-size:12px;letter-spacing:-.03em}.hd{flex-wrap:wrap}}
+</style>

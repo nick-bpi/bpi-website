@@ -1,0 +1,56 @@
+{
+  "metaTitle": "How BPI works: one score, the reasons and what to fix",
+  "metaDescription": "See how BPI works step by step: it checks your marketing channels, turns them into one score, explains every change, compares you nearby and shows what to fix first.",
+  "title": "How BPI works,",
+  "tail": "from your website to your next step.",
+  "text": "BPI checks your online marketing, turns it into one score, explains it and tells you what to fix first. Then it checks if the fix worked.",
+  "map": {
+    "title": "The whole picture.",
+    "tail": "What goes in, what BPI does, and what you get back.",
+    "in": [
+      { "icon": "Website", "title": "Your name and website", "text": "All BPI needs to start" },
+      { "icon": "rivals", "title": "Public information", "text": "Such as Google Maps and reviews" },
+      { "icon": "lock", "title": "Your accounts", "text": "Optional, for more detail" }
+    ],
+    "out": [
+      { "icon": "trace", "title": "The reasons", "text": "Why your score moved", "to": "#why" },
+      { "icon": "scale", "title": "A comparison", "text": "You and others nearby", "to": "#compare" },
+      { "icon": "actions", "title": "What to fix first", "text": "With evidence and steps", "to": "#fix" },
+      { "icon": "CRM & sales", "title": "Tools for daily work", "text": "Requests, creators, events, team", "to": "#tools" }
+    ],
+    "loop": "Every finished fix is checked again"
+  },
+  "stepsTitle": "Step by step.",
+  "stepsTail": "One sample business, from the first check to a fix that worked.",
+  "steps": [
+    { "id": "start", "title": "You tell us who you are", "text": "Enter your business name and website. That is enough to begin. You can connect accounts later if you want more detail." },
+    { "id": "check", "title": "BPI checks your channels", "text": "Each part of your marketing is checked on its own. If there isn't enough data for a channel, BPI says so and never guesses." },
+    { "id": "score", "title": "You get one score", "text": "The score is the average of every channel with enough data. Switch a channel off to see how it works: it is left out, not counted as zero." },
+    { "id": "why", "title": "You see why it moved", "text": "The score is updated every day. Each rise and fall is listed with its points and its reason, so the numbers always add up." },
+    { "id": "compare", "title": "You see where you stand", "text": "BPI runs the same public checks on businesses near you. You see where you lead and where someone else is ahead." },
+    { "id": "fix", "title": "You know what to fix first", "text": "Fixes are sorted by how much they can add to your score. Do it yourself, give it to someone you trust, or ask our team." },
+    { "id": "proof", "title": "BPI checks that it worked", "text": "When a fix is finished, BPI checks again and shows the score before and after. Then the next fix moves to the top." }
+  ],
+  "rhythm": {
+    "title": "Who does what.",
+    "tail": "BPI does the watching. You make the decisions.",
+    "rows": [
+      ["At the start", "Checks your website and public information", "Enter your name and website"],
+      ["Every day", "Updates your score and explains the change", "Look at one number"],
+      ["When something needs work", "Puts the most useful fix first, with steps", "Decide who does it, and when"],
+      ["When a request comes in", "Sends a reminder if nobody answers within 4 hours", "Reply to your customer"],
+      ["After a fix", "Checks again and shows before and after", "Move on to the next one"]
+    ],
+    "note": "BPI never changes a budget or an ad by itself."
+  },
+  "tools": {
+    "title": "Tools for the everyday work.",
+    "tail": "They live in the same place as your score.",
+    "items": [
+      { "kind": "inbox", "title": "Requests", "text": "Every inquiry in one inbox, given to one person." },
+      { "kind": "creators", "title": "Creators", "text": "A link and QR code for each, so you see who sends visits." },
+      { "kind": "events", "title": "Events", "text": "See which event brought people in, and which to repeat." },
+      { "kind": "team", "title": "Team", "text": "Choose what each person can see and do." }
+    ]
+  }
+}

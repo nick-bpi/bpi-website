@@ -1,0 +1,145 @@
+{
+  "metaTitle": "BPI | Your online marketing in one score",
+  "metaDescription": "BPI turns your business's online marketing into one score from 0 to 100, explains what moved it, and shows what to fix first.",
+  "hero": {
+    "eyebrow": "Breakpoint Intelligence",
+    "title": "Your entire digital footprint. One intelligent platform.",
+    "text": "Discover where your business stands, how you compare to competitors, and exactly what you need to do to grow. BPI turns digital performance into actionable intelligence.",
+    "secondary": "See how it works",
+    "scoreLabel": "Your BPI score",
+    "scoreChange": "3.9 points this month",
+    "scoreName": "Digital Growth Index",
+    "channels": [
+      [
+        "SEO & Search",
+        "SEO"
+      ],
+      [
+        "Website Performance",
+        "Website"
+      ],
+      [
+        "Email & SMS",
+        "Email & SMS"
+      ],
+      [
+        "Events",
+        "Events"
+      ],
+      [
+        "Social Media",
+        "Social media"
+      ],
+      [
+        "Reputation",
+        "Reputation"
+      ],
+      [
+        "Brand & Content",
+        "Brand & content"
+      ],
+      [
+        "CRM",
+        "CRM & sales"
+      ],
+      [
+        "Paid Advertising",
+        "Paid ads"
+      ],
+      [
+        "Influencer Marketing",
+        "Influencer"
+      ],
+      [
+        "Public Relations",
+        "PR"
+      ],
+      [
+        "Automation",
+        "Automation"
+      ]
+    ],
+    "tagline": "The Easy Button for Business Growth."
+  },
+  "problem": {
+    "title": "Your marketing is everywhere. The answers should be in one place.",
+    "text": "Every tool has its own login and its own numbers."
+  },
+  "how": {
+    "title": "Score. Understand. Improve.",
+    "steps": [
+      {
+        "name": "Score",
+        "text": "Enter your business name and website."
+      },
+      {
+        "name": "Understand",
+        "text": "See what moved your score, and how you compare."
+      },
+      {
+        "name": "Improve",
+        "text": "Do the most useful fix first. BPI checks if it worked."
+      }
+    ]
+  },
+  "features": {
+    "score": {
+      "title": "One score for all your marketing",
+      "text": "The average of every channel that has enough data."
+    },
+    "why": {
+      "title": "Know why it moved",
+      "text": "Every rise and fall comes with its reason."
+    },
+    "nearby": {
+      "title": "See how you compare nearby",
+      "text": "Where customers find you on the map, and where a competitor is ahead. Public information only."
+    },
+    "fix": {
+      "title": "Know what to fix first",
+      "text": "The most useful fixes come first, with the evidence. One click makes a task."
+    }
+  },
+  "demo": {
+    "title": "See it in a demo.",
+    "text": "We'll walk you through the score, the reasons and the fixes, and answer your questions."
+  },
+  "channels": {
+    "title": "Every part of your marketing, side by side.",
+    "text": "12 marketing channels. The ones marked \"Coming soon\" follow later."
+  },
+  "trust": {
+    "title": "Numbers you can trust.",
+    "points": [
+      {
+        "title": "No invented numbers",
+        "text": "Missing data is shown as missing. Estimates are always marked."
+      },
+      {
+        "title": "Fair scoring",
+        "text": "A channel that isn't connected never lowers the score."
+      },
+      {
+        "title": "Traceable",
+        "text": "You can see where a number comes from and when it was checked."
+      },
+      {
+        "title": "You decide",
+        "text": "BPI never changes a budget or an ad by itself."
+      }
+    ]
+  },
+  "closing": {
+    "title": "See your own score before you pay.",
+    "text": "In the demo we show you where your business stands, what moves your score and what to fix first.",
+    "label": "Your business website",
+    "cardName": "Your business",
+    "checks": [
+      ["SEO", "Do customers nearby find you on Google Maps?"],
+      ["Reputation", "Do your Google reviews get a reply?"],
+      ["Website", "Is your website fast on a phone?"],
+      ["CRM & sales", "Do inquiries get an answer within a day?"],
+      ["Brand & content", "Are your hours and details right everywhere?"]
+    ]
+  }
+}

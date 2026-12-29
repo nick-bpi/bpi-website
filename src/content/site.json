@@ -1,0 +1,14 @@
+{
+  "showDraftNotes": true,
+  "domain": "https://breakpointintel.com",
+  "mainButton": "Book a demo",
+  "loginUrl": "https://app.breakpointintel.com",
+  "formEndpoint": "",
+  "company": { "legalName": "", "address": "", "email": "hello@breakpointintel.com", "phone": "" },
+  "social": [
+    { "name": "LinkedIn", "url": "" },
+    { "name": "Instagram", "url": "" },
+    { "name": "Facebook", "url": "" },
+    { "name": "X", "url": "" }
+  ]
+}

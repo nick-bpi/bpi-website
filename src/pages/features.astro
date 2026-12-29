@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import History from '../components/History.astro';
+import Neighbors from '../components/Neighbors.astro';
+import Explorer from '../components/Explorer.astro';
+import FixPath from '../components/FixPath.astro';
+import Vis from '../components/Vis.astro';
+import Closing from '../components/Closing.astro';
+import c from '../content/features.json';
+import site from '../content/site.json';
+const kinds = ['inbox', 'creators', 'events', 'team'];
+const jump = [['score', 'Score'], ['channels', 'Channels'], ['nearby', 'Nearby'], ['fixes', 'Fixes'], ['tools', 'Tools']];
+---
+<Base title={c.metaTitle} description={c.metaDescription}>
+  <PageHero title={c.title} text={c.text}><a class="btn" href="/book-a-demo/">{site.mainButton}</a></PageHero>
+  <div class="body">
+    <nav class="jump" aria-label="On this page">{jump.map(([k, t], i) => <a href={`#${k}`} class={i ? '' : 'on'}>{t}</a>)}</nav>
+    <section class="wrap s" id="score"><h2 class="tt">The BPI score. <span>One number from 0 to 100, updated every day.</span></h2>
+      <div class="dots stage rise" data-a><History /></div>
+      <ul class="facts"><li><b>Daily and 30-day changes</b>Move along the chart to see any day.</li><li><b>The reason for each move</b>Every rise and fall is explained.</li><li><b>Always shows its basis</b>Such as "5 of 12 channels".</li></ul></section>
+    <section class="wrap s" id="channels"><h2 class="tt">Channel by channel. <span>Pick one to see what BPI looks at.</span></h2><Explorer /></section>
+    <section class="wrap s" id="nearby"><h2 class="tt">You and your neighbors. <span>The same public checks for you and the businesses near you.</span></h2>
+      <div class="dots stage rise nbx" data-a><div class="ui nw"><Neighbors /></div></div><p class="fine">Businesses and numbers are samples. BPI never estimates a competitor's sales, ad budget or bookings.</p></section>
+    <section class="wrap s" id="fixes"><h2 class="tt">From problem to proof. <span>Fix it your way, and see if it worked.</span></h2><FixPath /><p class="fine">Sample data.</p></section>
+    <section class="wrap s" id="tools"><h2 class="tt">Working tools inside BPI. <span>For requests, creators, events and your team.</span></h2>
+      <div class="tools">{c.tools.map((t, i) => t.status !== 'hidden' && <article class="rise" data-a><Vis kind={kinds[i]} /><h3>{t.name}{t.status === 'soon' && <span class="tag soon">Coming soon</span>}</h3><p>{t.text}</p></article>)}</div><p class="fine">All names and numbers here are samples.</p></section>
+  </div>
+  <section class="wrap s"><h2 class="tt">Instead of separate tools.</h2>
+    <div class="vs rise" data-a role="table" aria-label="Separate tools compared with BPI"><div class="hd" role="row"><span role="columnheader">Separate tools</span><span role="columnheader">BPI</span></div>{c.versus.map(([a, b]) => <div role="row"><span role="cell">{a}</span><b role="cell"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10.500 8.200 14.500 16 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{b}</b></div>)}</div></section>
+  <Closing />
+</Base>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.jump a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => { const on = a.hash === '#' + e.target.id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); }), { rootMargin: '-35% 0px -60% 0px' });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) links.forEach((a, i) => { a.classList.toggle('on', !i); i ? a.removeAttribute('aria-current') : a.setAttribute('aria-current', 'true'); }); }, { rootMargin: '-35% 0px -60% 0px' }).observe(document.querySelector('.ph')!);
+  links.forEach((a) => io.observe(document.querySelector(a.hash)!));
+</script>
+<style>
+  .s{padding-bottom:var(--sec);scroll-margin-top:68px}
+  .jump{position:sticky;top:88px;z-index:10;display:flex;gap:2px;width:max-content;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none;margin:-28px auto clamp(56px,7vw,96px);padding:5px;border-radius:14px;background:#ffffffe6;backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 14px 32px -12px #26332f40}
+  .jump a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px;color:var(--muted);transition:background .2s,color .2s}.jump a:hover{color:var(--ink)}.jump .on{background:var(--soft);color:var(--ink)}
+  .stage{padding:clamp(12px,5vw,64px)}.nw{padding:10px clamp(18px,2.500vw,32px)}.nw :global(tbody tr:last-child>*){border:0}
+  @media(max-width:700px){.nw :global(tbody tr:last-child){border:0}}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:32px}.facts li{padding:4px 28px;border-left:1px solid var(--line);color:var(--muted)}.facts b{display:block;font-weight:600;color:var(--ink);font-size:18px;letter-spacing:-.01em}
+  .fine{color:var(--muted);font-size:14px;text-align:center;margin-top:16px}
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{border:1px solid var(--line);border-radius:20px;padding-bottom:28px;background:#fff}article h3{padding:22px 24px 0;display:flex;gap:10px;align-items:center}article p{padding:6px 24px 0;color:var(--muted)}
+  .vs{border:1px solid var(--line);border-radius:20px;overflow:hidden;font-size:18px;letter-spacing:-.01em}.vs>div{display:grid;grid-template-columns:1fr 1fr}.vs span,.vs b{padding:20px clamp(16px,2.500vw,32px)}.vs span{color:var(--muted)}.vs b,.vs .hd span:last-child{background:linear-gradient(90deg,#DFEAE6,#EDF3F0);font-weight:600;color:var(--ink);display:flex;gap:12px}.vs svg{flex:none;color:var(--action);margin-top:4px}.vs>div+div>*{border-top:1px solid var(--line)}.vs .hd{font-weight:600;font-size:16px}
+  @media(max-width:760px){.jump a{padding:0 11px;font-size:14px}.facts{grid-template-columns:1fr;gap:20px}.facts li{padding:0 18px}.tools{grid-template-columns:1fr}.vs{font-size:16px}.vs svg{display:none}.vs span,.vs b{padding:16px 14px}}
+</style>

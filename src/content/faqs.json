@@ -1,0 +1,9 @@
+[
+  { "q": "What is the BPI score?", "a": "One number from 0 to 100 that sums up your business's online marketing. It is the average of all channels that have enough data." },
+  { "q": "Is it the same as my Google rating?", "a": "No. Your Google rating is what customers think of you. The BPI score shows how well your marketing works. You see both, side by side." },
+  { "q": "Do I have to connect all my accounts?", "a": "No. BPI starts with your business name and website. Connections are optional and add more detail." },
+  { "q": "What if I don't use a channel, such as ads?", "a": "It is left out and doesn't lower your score." },
+  { "q": "Do I need to know about marketing?", "a": "No. BPI uses plain words and tells you the next step." },
+  { "q": "Can competitors see my data?", "a": "No. Your account is private. BPI compares businesses with public information only." },
+  { "q": "Will BPI change anything without asking me?", "a": "BPI never changes your ads or budgets. You decide what gets done." }
+]

@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostCard from '../../components/PostCard.astro';
+import Closing from '../../components/Closing.astro';
+import { posts, minutes } from '../../scripts/posts.ts';
+const topics = ['All', ...new Set(posts.map((p) => p.data.topic))];
+---
+<Base title="Blog: marketing guides for businesses | BPI" description="Short, practical guides for business owners: Google Maps, your website, reviews, customer requests, local creators and events.">
+  <PageHero title="Business marketing," tail="in plain words." text="Short guides you can use this week. No marketing knowledge needed." />
+  <section class="wrap s">
+    <div class="seg" role="group" aria-label="Filter by topic">{topics.map((t, i) => <button type="button" data-t={t} aria-pressed={String(!i)}>{t}</button>)}</div>
+    <p class="sr" role="status" id="count"></p>
+    <div class="grid" id="posts">{posts.map((p) => <PostCard post={p} min={minutes(p)} />)}</div>
+  </section>
+  <Closing />
+</Base>
+<script>
+  const grid = document.getElementById('posts')!, btns = [...document.querySelectorAll<HTMLButtonElement>('.seg [data-t]')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const all = b.dataset.t === 'All'; let n = 0;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); grid.classList.toggle('f', !all);
+    grid.querySelectorAll<HTMLElement>('.pc').forEach((c) => { c.hidden = !all && c.dataset.topic !== b.dataset.t; if (!c.hidden) n++; });
+    document.getElementById('count')!.textContent = n + (n === 1 ? ' article' : ' articles');
+  }));
+</script>
+<style>
+  .s{padding-bottom:var(--sec);display:grid;justify-items:center;gap:32px}.seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.seg button{white-space:nowrap;flex:none}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
+  @media(min-width:901px){.grid:not(.f) :global(.pc:first-child){grid-column:1/-1;display:grid;grid-template-columns:7fr 5fr}.grid:not(.f) :global(.pc:first-child .c){padding:12px;min-height:420px}.grid:not(.f) :global(.pc:first-child .t){align-content:center;gap:16px;padding:32px 40px}.grid:not(.f) :global(.pc:first-child h2){font-size:clamp(30px,3vw,42px);letter-spacing:-.036em;line-height:1.08}.grid:not(.f) :global(.pc:first-child .d){font-size:18px}.grid:not(.f) :global(.pc:first-child .map){zoom:1.35}}
+  @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:640px){.grid{grid-template-columns:1fr}.seg{justify-self:stretch}.seg button{padding:0 12px;font-size:14px}}
+</style>

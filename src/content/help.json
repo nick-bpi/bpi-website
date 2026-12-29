@@ -1,0 +1,37 @@
+{
+  "metaTitle": "Help center | BPI",
+  "metaDescription": "Answers about BPI: getting started, reading your score, comparing with nearby businesses, fixes and tasks, working tools, and pricing.",
+  "title": "How can we help?",
+  "text": "Short answers about BPI, in plain words.",
+  "searchLabel": "Search the help center",
+  "searchHint": "Try \"score\" or \"team\"",
+  "contactTitle": "Didn't find your answer?",
+  "contactText": "Book a demo and ask us directly. We'll go through your questions with you.",
+  "draftNote": "Draft: a support email address or contact form for existing customers is still to come from Nick. Once the email is set in site.json it appears here on its own.",
+  "groups": [
+    { "id": "basics", "title": "The basics", "source": "faqs" },
+    { "id": "score", "title": "Reading your score", "items": [
+      { "q": "How often is my score updated?", "a": "Every day. You can move along the score chart to see any day, and compare the last day with the last 30 days." },
+      { "q": "Why did my score change?", "a": "Open \"Why it moved\" beside the chart. Every rise and fall is listed with its channel, its points and the reason." },
+      { "q": "What does \"5 of 12 channels\" mean?", "a": "It shows how many channels your score is based on. A channel counts once it has enough data. The rest are left out and don't lower your score." },
+      { "q": "Why does it say \"No data\"?", "a": "BPI couldn't find or check that information yet. We show it as missing and never fill the gap with a guess." }
+    ] },
+    { "id": "nearby", "title": "Comparing with others nearby", "items": [
+      { "q": "What does the map show?", "a": "Your position on Google Maps when someone searches from different points around your business. You can be near the top on your own street and much lower a mile away." },
+      { "q": "Where do the numbers about other businesses come from?", "a": "From public information only, using the same checks we run for you. BPI never estimates a competitor's sales, ad budget or bookings." }
+    ] },
+    { "id": "fixes", "title": "Fixes and tasks", "items": [
+      { "q": "How does BPI decide what comes first?", "a": "Fixes are sorted by how much they can add to your score. Each one comes with its evidence and clear steps." },
+      { "q": "How do I turn a fix into a task?", "a": "Open Actions and choose \"Make it a task\" beside the fix. You can then give it to one person with a date." },
+      { "q": "Who does the work?", "a": "You, anyone you trust, or our team." },
+      { "q": "How do I know if a fix worked?", "a": "BPI checks again after a fix is finished and shows the score before and after." }
+    ] },
+    { "id": "tools", "title": "Requests, creators, events and team", "items": [
+      { "q": "How do customer requests reach me?", "a": "Customers fill in a simple form and the request arrives in one inbox, where you can give it to a team member. If nobody answers within 4 hours, BPI sends a reminder." },
+      { "q": "How do creator links work?", "a": "Each creator gets a personal link and QR code. You see how many visits it brought, and how many came from nearby." },
+      { "q": "How do I track an event?", "a": "Each event gets its own link and QR code. BPI also advises which event to repeat." },
+      { "q": "How do I give my team access?", "a": "Invite each person and choose what they can see and do." }
+    ] },
+    { "id": "pricing", "title": "Pricing", "source": "pricing" }
+  ]
+}

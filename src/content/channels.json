@@ -1,0 +1,14 @@
+[
+  { "name": "Website", "status": "launch", "short": "Is it fast and easy to use on a phone?", "looksAt": "Speed on a phone, ease of use for everyone, products or services, booking or order link, phone, hours and address", "fix": "Make the photos on your main pages smaller" },
+  { "name": "SEO", "status": "launch", "short": "Do customers nearby find you on Google Maps?", "looksAt": "How often you are in the top 10 on Google Maps around your business, and how clear your pages are to search engines", "fix": "Add a page for your main service" },
+  { "name": "Brand & content", "status": "launch", "short": "Are your hours and contact details right everywhere?", "looksAt": "Whether your website and Google show the same name, phone, address and hours, and the links work", "fix": "Correct the holiday hours" },
+  { "name": "Reputation", "status": "launch", "short": "Do your Google reviews get a reply?", "looksAt": "How many Google reviews get a reply, and how soon. Your Google rating is shown beside it", "fix": "Answer the 6 open reviews" },
+  { "name": "CRM & sales", "status": "launch", "short": "Do inquiries get an answer within 24 hours?", "looksAt": "How many inquiries are answered within 24 hours", "fix": "Give each open request to one person" },
+  { "name": "Automation", "status": "launch", "short": "Do reminders catch the ones you missed?", "looksAt": "Inquiries that got a reminder, and were answered after it", "fix": "Answer the requests that are still open after a reminder" },
+  { "name": "Influencer", "status": "launch", "short": "Which local creators send you visits?", "looksAt": "Visits from each creator's link", "fix": "Invite a creator from the area" },
+  { "name": "Events", "status": "launch", "short": "Which events bring in customers?", "looksAt": "Visits, sign-ups and attendance for each event", "fix": "Repeat the event that brought the most people" },
+  { "name": "PR", "status": "soon", "short": "Who mentions you in the news?", "looksAt": "Mentions in the news and on local \"best of\" lists", "fix": "Ask a writer to add a link to the website" },
+  { "name": "Social media", "status": "soon", "short": "Do your posts reach people?", "looksAt": "Reach, likes and comments per follower, and posting rhythm", "fix": "Post behind-the-scenes videos more regularly" },
+  { "name": "Email & SMS", "status": "soon", "short": "Do your messages bring customers back?", "looksAt": "Clicks, unsubscribes and returning customers", "fix": "Send \"We miss you\" after 60 days" },
+  { "name": "Paid ads", "status": "soon", "short": "What does each real request cost you?", "looksAt": "What each real request costs, and where money is wasted", "fix": "Pause ads while the business is closed" }
+]

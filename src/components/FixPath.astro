@@ -1,0 +1,21 @@
+---
+// The life of one fix, in four product screens. Sample data.
+---
+<ol class="fp rise dots" data-a>
+  <li><div class="ui"><p class="k">Suggested fix</p><b>Add business details for Google</b><span class="tag">Biggest gain first</span></div><h3>BPI finds it</h3><p>Sorted by how much it can add to the score.</p></li>
+  <li><div class="ui"><p class="k">Evidence</p><b>Google can't read your hours or services</b><p class="sk"><i></i><i></i><i></i></p></div><h3>You see why</h3><p>With its evidence and clear steps.</p></li>
+  <li><div class="ui"><p class="k">Task</p><b>Breakpoint team</b><div class="w"><i>B</i><span>Due Dec 3</span><em>In progress</em></div></div><h3>Someone does it</h3><p>You, anyone you trust, or our team.</p></li>
+  <li><div class="ui"><p class="k">Checked again</p><div class="ba num"><span>46.4</span><svg viewBox="0 0 70 30" aria-hidden="true"><path d="M2 26h24c8 0 8-20 16-20h26" fill="none" stroke="#48655F" stroke-width="2.500" stroke-linecap="round"/></svg><strong>56.4</strong></div><span class="tag">SEO, before and after</span></div><h3>BPI checks it worked</h3><p>Before and after for each finished fix.</p></li>
+</ol>
+<style>
+  .fp{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px;padding:clamp(20px,3.500vw,48px);position:relative}
+  li{position:relative;display:grid;grid-template-rows:176px auto 1fr}li+li::before{content:'';position:absolute;left:-20px;width:20px;top:88px;border-top:2px dashed var(--sage)}
+  .ui{padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;line-height:1.35;height:176px}.ui b{font-weight:600}.k{font-size:13px;color:var(--muted)}.ui>.tag{margin-top:auto}
+  h3{margin-top:24px}li>p{color:#4c5954;margin-top:4px}
+  .sk{display:grid;gap:8px;width:100%;margin-top:auto}.sk i{height:7px;border-radius:4px;background:var(--soft)}.sk i:nth-child(2){width:80%}.sk i:nth-child(3){width:55%}
+  .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;font-size:13px;width:100%}.w i{width:28px;height:28px;border-radius:50%;background:var(--action);color:#fff;display:grid;place-content:center;font-style:normal;font-weight:600}.w span{color:var(--muted)}.w em{font-style:normal;font-weight:500;color:var(--action);background:var(--soft);border-radius:99px;padding:3px 9px;margin-left:auto}
+  .ba{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;font-size:26px;letter-spacing:-.04em;margin-top:10px}.ba span{color:var(--muted)}.ba svg{width:60px}.ba strong{font-weight:600;font-size:34px}
+  :global(.anim) li{transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}li:nth-child(2){transition-delay:.18s!important}li:nth-child(3){transition-delay:.36s!important}li:nth-child(4){transition-delay:.54s!important}:global(.anim) .fp:not(.in) li{opacity:0;transform:translateX(-16px)}
+  @media(max-width:1000px){.fp{grid-template-columns:1fr 1fr}li:nth-child(3)::before{display:none}}
+  @media(max-width:600px){.fp{grid-template-columns:1fr}li{grid-template-rows:auto}.ui{height:auto;min-height:130px}li+li::before{display:none}}
+</style>

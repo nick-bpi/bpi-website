@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import PostCard from '../../components/PostCard.astro';
+import Closing from '../../components/Closing.astro';
+import site from '../../content/site.json';
+import { posts, minutes } from '../../scripts/posts.ts';
+export const getStaticPaths = () => posts.map((post, i) => ({ params: { id: post.id }, props: { post, next: [1, 2, 3].map((k) => posts[(i + k) % posts.length]).filter((p) => p !== post) } }));
+const { post, next } = Astro.props, d = post.data;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+const url = `${site.domain}/blog/${post.id}/`;
+const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description, url, mainEntityOfPage: url, ...(d.date && { datePublished: d.date.toISOString().slice(0, 10) }), author: { '@id': site.domain + '/#org' }, publisher: { '@id': site.domain + '/#org' } };
+---
+<Base title={`${d.title} | BPI`} description={d.description}>
+  <article>
+    <header class="top"><div class="wrap"><a class="bk" href="/blog/">All articles</a><h1>{d.title}</h1><p class="lead">{d.description}</p><p class="m"><span class="tag">{d.topic}</span>{minutes(post)} min read{d.date && <time datetime={d.date.toISOString().slice(0, 10)}>{d.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>}</p></div></header>
+    <div class="wrap cov"><Cover channel={d.channel} /></div>
+    <div class="wrap g"><nav aria-label="In this article"><b>In this article</b>{toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav><div class="prose"><Content /></div></div>
+  </article>
+  <section class="wrap nx"><h2 class="tt">Read next.</h2><div>{next.map((p) => <PostCard post={p} min={minutes(p)} h="h3" />)}</div></section>
+  <Closing />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
+</Base>
+<style>
+  .top{margin-top:-108px;padding:calc(108px + clamp(32px,5vw,72px)) 0 clamp(110px,14vw,200px);background:linear-gradient(#fff,#E3EDE9)}.top .wrap{display:grid;justify-items:center;text-align:center;gap:20px}h1{max-width:18ch;letter-spacing:-.042em;line-height:1.04}.lead{color:#4c5954}.m{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;font-size:15px;color:#4c5954}.m .tag{background:#fff}
+  .bk{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}.bk::before{content:'←';margin-right:8px}
+  .cov{margin-top:clamp(-150px,-10vw,-80px)}.cov>:global(.cv){height:clamp(260px,32vw,440px);border-radius:24px;border:8px solid #fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px #26332f4d}
+  @media(min-width:900px){.cov :global(.cv>*){zoom:1.45}}
+  .g{display:grid;grid-template-columns:220px minmax(0,680px) 220px;justify-content:space-between;gap:40px;padding-block:clamp(48px,6vw,88px) var(--sec)}
+  nav{position:sticky;top:108px;align-self:start;display:grid;font-size:15px}nav b{font-weight:600;margin-bottom:8px}nav a{color:var(--muted);text-decoration:none;padding:8px 0 8px 14px;border-left:2px solid var(--line);line-height:1.4}nav a:hover{color:var(--ink);border-color:var(--action)}
+  .prose{font-size:18px;line-height:1.7}.prose :global(>*+*){margin-top:20px}.prose :global(h2){font-size:clamp(26px,2.400vw,32px);letter-spacing:-.03em;line-height:1.15;margin-top:52px;scroll-margin-top:100px}.prose :global(ul),.prose :global(ol){display:grid;gap:10px;padding-left:26px}.prose :global(ul){list-style:disc}.prose :global(ol){list-style:decimal}.prose :global(li)::marker{color:var(--action);font-weight:600}.prose :global(strong){font-weight:600}
+  .prose :global(blockquote){margin-inline:0;padding:20px 24px;border-radius:14px;background:var(--soft)}
+  .nx{padding-bottom:var(--sec)}.nx>div{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:1100px){.g{grid-template-columns:200px minmax(0,680px);justify-content:start}}@media(max-width:860px){.g{grid-template-columns:minmax(0,1fr)}nav{display:none}.nx>div{grid-template-columns:1fr}}
+</style>

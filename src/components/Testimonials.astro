@@ -1,0 +1,27 @@
+---
+// Edit src/content/testimonials.json. Demo quotes show only while draft notes are on; the live site hides the section.
+import c from '../content/testimonials.json';
+import site from '../content/site.json';
+const real = c.items.length > 0;
+const list = (real ? c.items : site.showDraftNotes ? c.demoItems : []).slice(0, 3);
+const ini = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+---
+{list.length > 0 && <section class="wrap tes">
+  <h2 class="tt">{c.title} <span>{c.tail}</span></h2>
+  <div class="g">{list.map((t) => <figure class="rise" data-a>
+    {t.logo && <img src={`/customers/${t.logo}`} alt="" height="40" loading="lazy" />}
+    <blockquote><p>{t.quote}</p></blockquote>
+    <figcaption><i aria-hidden="true">{ini(t.name)}</i><div><b>{t.name}</b><span>{t.role}</span></div></figcaption>
+  </figure>)}</div>
+  {!real && <p class="draft">Draft: these are made-up demo quotes, not real customers. They never show on the live site.</p>}
+</section>}
+<style>
+  .tes{padding-bottom:var(--sec)}
+  .g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  figure{display:flex;flex-direction:column;gap:24px;border:1px solid var(--line);border-radius:20px;padding:28px;background:#fff}
+  img{align-self:flex-start;height:36px;width:auto}
+  blockquote{margin:0;font-size:18px;line-height:1.55;letter-spacing:-.01em}blockquote p::before{content:'“'}blockquote p::after{content:'”'}
+  figcaption{margin-top:auto;display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.35}i{width:44px;height:44px;flex:none;border-radius:50%;background:var(--soft);color:var(--action);display:grid;place-content:center;font-style:normal;font-weight:600;font-size:14px}b{display:block;font-weight:600}figcaption span{color:var(--muted)}
+  .draft{margin-top:16px;text-align:center}
+  @media(max-width:860px){.g{grid-template-columns:1fr}}
+</style>

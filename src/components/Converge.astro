@@ -1,0 +1,23 @@
+---
+// All channels flowing into one score.
+import Icon from './Icon.astro';
+import channels from '../content/channels.json';
+import s from '../content/sample.json';
+const l = channels.filter((x) => x.status !== 'hidden'), half = Math.ceil(l.length / 2);
+const items = l.map((x, i) => { const r = i >= half, k = r ? i - half : i, n = r ? l.length - half : half; return { ...x, r, y: ((k + .5) / n) * 100 }; });
+---
+<div class="cv dots rise" data-a role="img" aria-label="Twelve marketing channels flow into one BPI score. PR, social media, email and SMS, and paid ads are coming soon.">
+  <svg viewBox="0 0 1000 100" preserveAspectRatio="none">{items.map((x) => { const d = x.r ? `M1000 ${x.y}C760 ${x.y} 720 50 500 50` : `M0 ${x.y}C240 ${x.y} 280 50 500 50`; return <><path d={d} class:list={['b', { soon: x.status === 'soon' }]} />{x.status !== 'soon' && <path d={d} class="f" style={`animation-delay:${-x.y / 17}s`} />}</>; })}</svg>
+  {items.map((x) => <span class:list={['n', { r: x.r, soon: x.status === 'soon' }]} style={`top:${x.y}%`}><Icon n={x.name} /><b>{x.name}</b></span>)}
+  <div class="ui c"><p>BPI score</p><strong class="num" data-count>{s.score}</strong><span class="tag">Sample</span></div>
+</div>
+<p class="lg"><i></i>Dashed: coming soon</p>
+<style>
+  .cv{position:relative;height:560px;overflow:hidden;padding:0}svg{position:absolute;inset:0 48px;width:calc(100% - 96px);height:100%;max-width:none}
+  .b{fill:none;stroke:#789B94;stroke-width:1.500;vector-effect:non-scaling-stroke}.b.soon{stroke-dasharray:3 6;stroke:#9DB3AC}.f{fill:none;stroke:var(--action);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:0 0;opacity:0}
+  :global(.anim) .f{opacity:1;stroke-dasharray:.1 170;animation:fl 5s linear infinite}@keyframes fl{to{stroke-dashoffset:-170.100}}
+  .n{position:absolute;left:28px;translate:0 -50%;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 16px 11px 12px;font-size:15px;box-shadow:0 12px 24px -14px #26332f59}.n.r{left:auto;right:28px}.n b{font-weight:500}.n :global(svg){position:static;width:20px;height:20px;color:var(--action)}.n.soon{border-style:dashed;border-color:#9DB3AC;color:var(--muted);box-shadow:none}
+  .c{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:26px 36px;display:grid;justify-items:center;gap:8px}.c p{font-weight:600}.c strong{font-size:clamp(52px,7vw,88px);line-height:1;font-weight:600;letter-spacing:-.05em}
+  .lg{display:flex;gap:10px;align-items:center;justify-content:center;color:var(--muted);font-size:14px;margin-top:16px}.lg i{width:28px;border-top:2px dashed #9DB3AC}
+  @media(max-width:760px){.cv{height:600px}.n{left:8px;width:92px;padding:9px 4px;gap:4px;flex-direction:column;text-align:center;font-size:13px;line-height:1.2}.n.r{right:8px}.c{padding:16px 14px}.c strong{font-size:44px}}
+</style>

@@ -1,0 +1,38 @@
+{
+  "title": "Businesses that know their score",
+  "logos": [],
+  "demoLogos": [
+    {
+      "name": "Saltmarsh & Co.",
+      "file": "demo/saltmarsh-co.svg"
+    },
+    {
+      "name": "Copper Lantern Studio",
+      "file": "demo/copper-lantern.svg"
+    },
+    {
+      "name": "Plum Street Supply",
+      "file": "demo/plum-street.svg"
+    },
+    {
+      "name": "The Idle Fern",
+      "file": "demo/idle-fern.svg"
+    },
+    {
+      "name": "Juniper Row",
+      "file": "demo/juniper-row.svg"
+    },
+    {
+      "name": "Tide & Stone",
+      "file": "demo/tide-stone.svg"
+    },
+    {
+      "name": "Ember Oak",
+      "file": "demo/ember-oak.svg"
+    },
+    {
+      "name": "Little Orchard",
+      "file": "demo/little-orchard.svg"
+    }
+  ]
+}

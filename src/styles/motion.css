@@ -1,0 +1,12 @@
+/* Motion. Active only when <html> has .anim (set in Base.astro when the visitor allows motion).
+   [data-a] marks a block; .in is added once when it scrolls into view. Without .anim everything is simply visible. */
+.anim{--e:cubic-bezier(.2,.7,.2,1)}
+.anim .head>*{transition:opacity .6s,transform .6s var(--e)}.anim .head[data-a]:not(.in)>*{opacity:0;transform:translateY(18px)}
+.stag>*{--i:0}.stag>:nth-child(2){--i:2}.stag>:nth-child(3){--i:4}.stag>:nth-child(4){--i:6}
+.anim .stag>*{transition:opacity .5s calc(var(--i)*50ms),transform .5s calc(var(--i)*50ms) var(--e)}.anim .stag:not(.in)>*{opacity:0;transform:translateY(16px)}
+.anim .nbx u{transform-origin:left;transition:transform .9s .1s var(--e)}.anim .nbx:not(.in) u{transform:scaleX(0)}
+.anim #hs{clip-path:inset(0);transition:clip-path 1.3s ease-out}.anim .hist:not(.in) #hs{clip-path:inset(0 100% 0 0)}
+.anim .ch svg{animation:sweep 1.6s .5s ease-out both}@keyframes sweep{from{clip-path:inset(-20px 100% -20px 0)}to{clip-path:inset(-20px)}}
+.anim .rise{transition:opacity .6s,transform .8s var(--e)}.anim .rise[data-a]:not(.in){opacity:0;transform:translateY(32px)}
+.anim .btn{transition:background .15s,transform .2s var(--e),box-shadow .2s}.anim .btn:hover{transform:translateY(-1px)}
+@media print{.anim *{opacity:1!important;transform:none!important;clip-path:none!important}}

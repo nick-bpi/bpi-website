@@ -1,0 +1,105 @@
+---
+// The product, rebuilt in HTML with the sample business. Tabs work.
+import s from '../content/sample.json';
+import Icon from './Icon.astro';
+import Neighbors from './Neighbors.astro';
+const h = s.history, n = h.length - 1, cut = s.channelAddedIndex;
+const X = (i) => (i / n) * 1000, Y = (v) => 270 - ((v - 63) / 9) * 250;
+const pts = h.map((v, i) => [X(i), Y(v)]);
+const curve = (p) => p.slice(1).reduce((d, q, i) => { const a = p[i - 1] || p[i], b = p[i], e = p[i + 2] || q; return d + 'C' + [b[0] + (q[0] - a[0]) / 6, b[1] + (q[1] - a[1]) / 6, q[0] - (e[0] - b[0]) / 6, q[1] - (e[1] - b[1]) / 6, q[0], q[1]].map((v) => v.toFixed(1)).join(' '); }, `M${p[0].join(' ')}`);
+const A = curve(pts.slice(0, cut)), B = curve(pts.slice(cut));
+const area = `${A}V300H0Z ${B}V300H${X(cut)}Z`;
+const tabs = [['overview', 'Overview'], ['channels', 'Channels'], ['rivals', 'Competitors'], ['actions', 'Actions']];
+const w = s.why.month;
+const tasks = [['Answer the 6 open reviews', 'Reputation', 'In progress', 'Maya', 'Dec 29'], ['Correct the holiday hours', 'Brand & content', 'To do', 'Breakpoint team', 'Dec 30'], ['Add a tap-to-call button', 'Website', 'To do', 'No one yet', 'No date'], ['Add business details for Google', 'SEO 46.4 to 56.4', 'Done', 'Breakpoint team', 'Dec 3']];
+const fixes = [['Make your main service easy to find', 'SEO', '6.7'], ['Make the photos on your site smaller', 'Website', '4.2']];
+---
+<div class="frame"><div class="app" id="app">
+  <aside>
+    <div class="who"><i>S</i><div><b>{s.business}</b><span>{s.place}</span></div></div>
+    <div role="tablist" aria-label="Product demo" class="tabs">{tabs.map(([k, t], i) => <button type="button" role="tab" id={`t-${k}`} aria-controls={`p-${k}`} aria-selected={String(!i)} tabindex={i ? -1 : 0}><Icon n={k} />{t}</button>)}</div>
+    <div class="conn"><span>Based on</span><b>5 of 12 channels</b><div>{Array.from({ length: 12 }, (_, i) => <i class={i < 5 ? 'on' : ''}></i>)}</div></div>
+  </aside>
+  <div class="main">
+    <div class="top"><b id="app-title">Overview</b><span class="d">Dec 23, 2026</span><span class="tag">Sample data</span></div>
+
+    <div class="view ov" role="tabpanel" id="p-overview" aria-labelledby="t-overview">
+      <section class="c big">
+        <div class="kp"><div><p class="l">BPI score</p><p class="v num"><b class="sv">{s.score}</b><span>/ 100</span></p></div><p class="chip num"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2.500 9.500 9.500 2.500M4 2.500h5.500V8" fill="none" stroke="currentColor" stroke-width="1.600"/></svg>+3.9 in 30 days</p><p class="when num">Dec 23</p></div>
+        <div class="ch" data-h={JSON.stringify(h)}>
+          <svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="Sample score history from 64.4 to 70.6"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#789B94" stop-opacity=".34"/><stop offset="1" stop-color="#789B94" stop-opacity="0"/></linearGradient></defs>
+            {[64, 66, 68, 70, 72].map((v) => <path d={`M0 ${Y(v)}H1000`} class="g" />)}<path d={area} fill="url(#ga)" /><path d={A} class="ln" /><path d={B} class="ln" /></svg>
+          {[64, 68, 72].map((v) => <span class="y num" style={`top:${Y(v) / 3}%`}>{v}</span>)}
+          <span class="add" style={`left:${X(cut) / 10}%`}><em>Channel added</em></span>
+          <span class="cur" style={`left:100%;--y:${Y(h[n]) / 3}%`}><i></i></span>
+        </div>
+        <div class="x num"><span>Nov 23</span><span>Dec 3</span><span>Dec 13</span><span>Dec 23</span></div>
+      </section>
+      <section class="c why"><p class="l">Why it moved</p><ul class="num">{w.rows.map(([a, v, t]) => <li><div><b>{a}</b><span>{t}</span></div><em class={v[0] === '+' ? 'up' : 'down'}>{v}</em></li>)}</ul></section>
+      <section class="c cs"><p class="l">Channels</p><ul class="num">{Object.entries(s.channelScores).map(([a, v]) => <li><Icon n={a} /><span>{a}</span><u><s style={`width:${v}%`}></s></u><b>{v.toFixed(1)}</b></li>)}</ul></section>
+      <section class="c nx"><p class="l">Do this next</p><p class="nt">Make your main service easy to find</p><p class="pt num"><b>+6.7</b> points at most</p><button type="button" class="go" data-go="actions">See the steps</button></section>
+    </div>
+
+    <div class="view" role="tabpanel" id="p-channels" aria-labelledby="t-channels" hidden>
+      <section class="c"><div class="kp"><div><p class="l">Website</p><p class="v num"><b>69.2</b><span>/ 100</span></p></div><p class="chip num">+6.0 in 30 days</p></div>
+        <ul class="chk num">{s.websiteChecks.map(([a, t, v, wt]) => <li><b>{a}</b><span class={v === 0 ? 'down' : ''}>{t}</span><u><s style={`width:${v}%`}></s></u><em>{v}</em><small>{wt}% of score</small></li>)}</ul></section>
+    </div>
+
+    <div class="view" role="tabpanel" id="p-rivals" aria-labelledby="t-rivals" hidden>
+      <section class="c"><p class="l">You and your neighbors</p><Neighbors /><p class="ft">Public information only. BPI never estimates a competitor's sales, ad budget or bookings.</p></section>
+    </div>
+
+    <div class="view ac" role="tabpanel" id="p-actions" aria-labelledby="t-actions" hidden>
+      <section class="c"><p class="l">Suggested fixes</p><ul class="fx">{fixes.map(([a, c, p], i) => <li><div><b>{a}</b><span>{c}. Up to {p} points</span></div><button type="button" class="mk" data-t={a}>Make it a task</button></li>)}</ul></section>
+      <section class="c"><p class="l">Tasks</p><ul class="tk" aria-live="polite">{tasks.map(([a, c, st, who, d]) => <li><i class={st === 'Done' ? 'dn' : st === 'To do' ? '' : 'pr'}></i><div><b>{a}</b><span>{c}</span></div><span>{st}</span><span>{who}</span><span class="num">{d}</span></li>)}</ul></section>
+    </div>
+  </div>
+</div></div>
+<script>
+  const app = document.getElementById('app')!, tabs = [...app.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  const pick = (t: HTMLButtonElement, focus = false) => { tabs.forEach((b) => { const on = b === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')!)!.hidden = !on; }); document.getElementById('app-title')!.textContent = t.textContent; if (focus) t.focus(); };
+  tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } }); });
+  app.querySelector('[data-go]')!.addEventListener('click', () => pick(document.getElementById('t-actions') as HTMLButtonElement, true));
+  // Chart readout
+  const c = app.querySelector<HTMLElement>('.ch')!, h: number[] = JSON.parse(c.dataset.h!), cur = c.querySelector<HTMLElement>('.cur')!, v = app.querySelector('.sv')!, w = app.querySelector('.when')!;
+  const show = (i: number) => { cur.style.left = (i / (h.length - 1)) * 100 + '%'; cur.style.setProperty('--y', (270 - ((h[i] - 63) / 9) * 250) / 3 + '%'); v.textContent = h[i].toFixed(1); w.textContent = new Date(2026, 10, 23 + i).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+  c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); show(Math.max(0, Math.min(h.length - 1, Math.round(((e.clientX - r.left) / r.width) * (h.length - 1))))); });
+  c.addEventListener('pointerleave', () => show(h.length - 1));
+  // Fix becomes a task
+  const list = app.querySelector('.tk')!;
+  app.querySelectorAll<HTMLButtonElement>('.mk').forEach((b) => b.addEventListener('click', () => {
+    const li = list.querySelector('li')!.cloneNode(true) as HTMLElement; li.classList.add('new');
+    li.querySelector('i')!.className = ''; li.querySelector('b')!.textContent = b.dataset.t!; const sp = li.querySelectorAll('span'); sp[0].textContent = 'New'; sp[1].textContent = 'To do'; sp[2].textContent = 'Maya'; sp[3].textContent = 'Jan 6';
+    list.prepend(li); b.textContent = 'Added'; b.disabled = true;
+  }));
+</script>
+<style>
+  .frame{padding:10px;border-radius:22px;background:#ffffff80;border:1px solid #ffffffb3;box-shadow:0 0 0 1px #26332f14,0 40px 80px -20px #26332f40,0 12px 28px -8px #26332f1f;backdrop-filter:blur(12px)}
+  .app{display:grid;grid-template-columns:212px 1fr;height:640px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);font-size:14px;line-height:1.4;text-align:left}
+  aside{border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:20px;background:#FBFCFB}
+  .who{display:flex;gap:10px;align-items:center;padding:4px 6px}.who i{width:34px;height:34px;border-radius:9px;background:linear-gradient(140deg,#789B94,#48655F);color:#fff;display:grid;place-content:center;font-style:normal;font-weight:700}.who b{display:block;font-weight:600}.who span{font-size:13px;color:var(--muted)}
+  .tabs{display:grid;gap:2px}.tabs button{display:flex;gap:10px;align-items:center;min-height:40px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--muted);font-weight:500;cursor:pointer;text-align:left;transition:background .15s,color .15s}.tabs button:hover{background:var(--raised)}.tabs button[aria-selected=true]{background:var(--soft);color:var(--ink);font-weight:600}.tabs :global(svg){width:18px;height:18px}
+  .conn{margin-top:auto;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}.conn span{color:var(--muted);font-size:13px;display:block}.conn b{font-weight:600}.conn div{display:flex;gap:3px;margin-top:10px}.conn i{flex:1;height:14px;border-radius:2px;background:var(--line)}.conn i.on{background:var(--action)}
+  .main{display:flex;flex-direction:column;background:var(--canvas)}
+  .top{display:flex;align-items:center;gap:12px;height:56px;padding:0 20px;background:#fff;border-bottom:1px solid var(--line);flex:none}.top b{font-weight:600;font-size:16px;margin-right:auto}.d{color:var(--muted)}
+  .view{padding:16px;flex:1;overflow:hidden;display:grid;gap:12px;align-content:start}
+  .view:not(.ac){align-content:stretch}
+  .ov{grid-template-columns:1.75fr 1fr;grid-template-rows:1.35fr 1fr;align-content:stretch}
+  .c{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 1px 2px #26332f0a;overflow:hidden}.l{font-weight:600;color:var(--ink)}
+  .kp{display:flex;align-items:flex-end;gap:12px}.v{white-space:nowrap}.v b{font-size:44px;font-weight:600;letter-spacing:-.045em;line-height:1.1}.v span{color:var(--muted);margin-left:6px}.chip{white-space:nowrap;flex:none;display:inline-flex;gap:5px;align-items:center;background:var(--soft);color:var(--action);font-weight:600;font-size:13px;border-radius:99px;padding:4px 10px;margin-bottom:8px}.when{margin:0 0 8px auto;color:var(--muted)}
+  .big{display:flex;flex-direction:column}.ch{position:relative;flex:1;margin:12px 34px 0 0;cursor:crosshair;touch-action:pan-y}.ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;max-width:none}.g{stroke:#EAEFEC;stroke-width:1;vector-effect:non-scaling-stroke}.ln{fill:none;stroke:var(--action);stroke-width:2.200;vector-effect:non-scaling-stroke;stroke-linecap:round}
+  .y{position:absolute;left:calc(100% + 12px);transform:translateY(-50%);font-size:13px;color:var(--muted)}.add{position:absolute;top:0;bottom:0;border-left:1px dashed #82918B}.add em{position:absolute;left:8px;bottom:6px;white-space:nowrap;font-style:normal;font-size:13px;color:var(--muted)}
+  .cur{position:absolute;top:0;bottom:0;border-left:1px solid #48655f59;pointer-events:none}.cur i{position:absolute;left:-7px;top:var(--y);width:13px;height:13px;margin-top:-6px;border-radius:50%;background:var(--action);border:3px solid #fff;box-shadow:0 0 0 1px var(--action),0 0 0 7px #48655f24}
+  .x{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;padding:8px 34px 0 0}
+  ul{display:grid}.why li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.why ul{margin-top:10px}.why b,.tk b,.fx b{font-weight:600;display:block}.why span,.tk div span,.fx span{color:var(--muted);font-size:13px;line-height:1.35;display:block}em{font-style:normal;font-weight:600;flex:none}
+  .cs ul{margin-top:8px}.cs li{display:grid;grid-template-columns:18px 120px 1fr 38px;gap:12px;align-items:center;padding:6px 0}.cs :global(svg){width:18px;height:18px;color:var(--action)}.cs b{text-align:right;font-weight:600}u{display:block;height:6px;border-radius:3px;background:var(--raised);overflow:hidden}s{display:block;height:100%;border-radius:3px;background:var(--sage)}
+  .nx{background:linear-gradient(160deg,#E8F0ED,#D3E2DC);border-color:#CBDAD5;display:flex;flex-direction:column;align-items:flex-start}.nt{letter-spacing:-.015em;font-size:18px;font-weight:600;margin-top:8px;line-height:1.25}.pt{margin-top:6px;color:#4c5954}.pt b{color:var(--action);font-size:22px;letter-spacing:-.03em}.go,.mk{min-height:36px;border-radius:8px;border:1px solid var(--action);background:var(--action);color:#fff;font-weight:600;padding:0 14px;cursor:pointer;white-space:nowrap}.go{margin-top:auto}.go:hover,.mk:hover{background:var(--action-hover)}.mk:disabled{background:var(--soft);color:var(--action);border-color:var(--sage-line);cursor:default}
+  .chk{margin-top:14px}.chk li{display:grid;grid-template-columns:1.2fr 1.4fr 1fr 34px 96px;gap:16px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.chk b{font-weight:600}.chk span,.chk small{color:var(--muted);font-size:13px}.chk .down{color:var(--down)}.chk em{text-align:right}
+  .view :global(.nb){margin-top:6px}.ft{color:var(--muted);font-size:13px;margin-top:14px}
+  .fx{margin-top:8px}.fx li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+  .tk{margin-top:8px}.tk li{display:grid;grid-template-columns:16px 2fr 1fr 1.1fr 64px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.tk>li>span{color:var(--muted);font-size:13px}.tk i{width:16px;height:16px;border-radius:50%;border:1.500px solid var(--sage)}.tk i.pr{background:conic-gradient(var(--action) 50%,#0000 0)}.tk i.dn{background:var(--action);border-color:var(--action)}
+  .new{animation:nw 1.4s}@keyframes nw{from{background:#CFE0DA}}
+  @media(max-width:1000px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto}aside{border-right:0;border-bottom:1px solid var(--line);padding:12px;gap:12px}.conn{display:none}.tabs{display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}.tabs button{min-height:44px;flex:none}.ov{grid-template-rows:auto}.ch{height:220px;flex:none}.view{min-height:560px}}
+  @media(max-width:700px){.frame{padding:6px;border-radius:18px}.app{border-radius:12px}.ov{grid-template-columns:1fr}.cs{display:none}.view{padding:10px;min-height:0}.c{padding:14px}.nx{gap:4px}.go{margin-top:14px;min-height:44px}.mk{min-height:44px}.d{display:none}.when{display:none}.tabs button{padding:0 6px;font-size:13px;letter-spacing:-.01em}.tabs{gap:0;justify-content:space-between}.frame{backdrop-filter:none}.tabs :global(svg){display:none}
+    .chk li{grid-template-columns:1fr auto;gap:4px 12px}.chk span{grid-column:1}.chk em{grid-column:2;grid-row:1}.chk u{grid-column:1/-1}.chk small{display:none}.tk li{grid-template-columns:16px 1fr auto}.tk>li>span:nth-of-type(n+2){display:none}.fx li{flex-wrap:wrap}}
+</style>

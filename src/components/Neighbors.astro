@@ -1,0 +1,16 @@
+---
+import s from '../content/sample.json';
+const cols = ['Top 10 on the map', 'Website score', 'Reviews answered', 'Details that match'];
+const best = cols.map((_, i) => Math.max(...s.neighbors.map((r) => r[i + 1] ?? 0)));
+---
+<table class="stack nb num"><caption class="sr">Sample comparison with nearby businesses</caption>
+  <thead><tr><th scope="col">Business</th>{cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+  <tbody>{s.neighbors.map((r, k) => <tr class:list={{ you: !k }}><th scope="row">{r[0]}{!k && <span class="tag">You</span>}</th>
+    {cols.map((c, i) => { const v = r[i + 1]; return <td data-l={c}>{v == null ? <span class="muted">No data</span> : <><b>{i === 1 ? v.toFixed(1) : v + '%'}</b>{v === best[i] && <span class="hi">Highest</span>}<i><u style={`width:${v}%`}></u></i></>}</td>; })}</tr>)}</tbody>
+</table>
+<style>
+  th[scope=row]{font-weight:500;width:26%}.you th,.you b{font-weight:700}.tag{margin-left:8px}b{font-weight:500}
+  .hi{margin-left:8px;font-size:14px;color:var(--action);font-weight:500}
+  i{display:block;height:6px;border-radius:3px;background:var(--raised);margin-top:8px;overflow:hidden}u{display:block;height:100%;background:var(--sage-line);border-radius:3px}.you u{background:var(--action)}
+  @media(max-width:700px){th[scope=row]{width:auto;margin-bottom:4px}i{margin:4px 0 6px}}
+</style>

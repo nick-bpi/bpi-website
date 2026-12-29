@@ -1,0 +1,25 @@
+---
+// Article picture, drawn from the channel name. No image files needed.
+import Icon from './Icon.astro';
+const { channel } = Astro.props;
+const g = [[9, 8, 12], [4, 3, 6], [5, 2, 9]];
+---
+<div class="cv dots" aria-hidden="true">
+  {channel === 'SEO' ? <div class="map num">{g.flat().map((v) => <b class={v < 4 ? 'a' : ''} style={`--s:${(14 - v) / 11}`}>{v}</b>)}<p><Icon n="SEO" />your service near me</p></div>
+  : channel === 'Website' ? <div class="ui web"><p><i></i><i></i><i></i></p><div><u></u><s></s><s></s><em></em></div></div>
+  : channel === 'Reputation' ? <div class="msg"><div class="ui m"><span>★★★★★</span><i class="l"></i><i class="l s"></i></div><div class="ui m me"><b>Your reply</b><i class="l"></i></div></div>
+  : channel === 'Brand & content' ? <div class="ui hrs">{[['Wed', '9 to 6'], ['Thu', 'Closed'], ['Fri', '10 to 4']].map(([a, b]) => <p class={b === 'Closed' ? 'c' : ''}><span>{a}</span><b>{b}</b></p>)}</div>
+  : channel === 'CRM & sales' ? <div class="msg"><div class="ui m"><b>Quote for 40 people</b><i class="l s"></i></div><div class="ui m me"><b>Answered today</b></div></div>
+  : channel === 'Influencer' ? <div class="ui lk"><i class="av">S</i><div><b>Sam's link</b><span>your-site/sam</span></div><Icon n="Influencer" /></div>
+  : channel === 'Events' ? <div class="ui bars">{[38, 86, 54, 30, 70].map((h, i) => <i class={i === 1 ? 'on' : ''} style={`height:${h}%`}></i>)}</div>
+  : <div class="ui ic"><Icon n={channel} /></div>}
+</div>
+<style>
+  .cv{height:100%;min-height:230px;border-radius:14px;display:grid;place-content:center;justify-items:center;overflow:hidden;font-size:14px;line-height:1.35;border:0}
+  .map{display:grid;grid-template-columns:repeat(3,72px);gap:12px 8px;place-items:center}.map b{width:42px;height:38px;border-radius:12px;display:grid;place-content:center;background:#fff;border:1px solid var(--line);font-weight:600;box-shadow:0 0 0 calc(var(--s)*9px) #48655f1f}.map .a{background:var(--action);color:#fff}.map p{grid-column:1/-1;position:relative;margin-top:2px;display:flex;gap:6px;align-items:center;background:#fff;border-radius:99px;padding:6px 14px;box-shadow:0 10px 24px -8px #26332f59;font-weight:500;white-space:nowrap}.map :global(svg){width:15px;height:15px}
+  .web{width:230px;overflow:hidden}.web p{display:flex;gap:5px;padding:10px 12px;border-bottom:1px solid var(--line)}.web i{width:8px;height:8px;border-radius:50%;background:var(--sage-line)}.web div{padding:14px;display:grid;gap:8px}.web u{height:62px;border-radius:8px;background:linear-gradient(135deg,#789B94,#48655F)}.web s{height:7px;border-radius:4px;background:var(--soft)}.web s+s{width:65%}.web em{height:22px;width:86px;border-radius:6px;background:var(--action)}
+  .msg{width:240px;display:grid;gap:10px}.m{padding:14px 16px;display:grid;gap:8px;width:190px;border-radius:14px 14px 14px 4px}.m span{color:var(--action);letter-spacing:2px}.m b,.hrs b,.lk b{font-weight:600}.l{height:7px;border-radius:4px;background:var(--soft)}.l.s{width:60%}.me{justify-self:end;background:var(--action);color:#fff;border:0;border-radius:14px 14px 4px}.me .l{background:#ffffff59}
+  .hrs{width:220px;padding:6px 18px;font-size:15px}.hrs p{display:flex;justify-content:space-between;padding:12px 0}.hrs p+p{border-top:1px solid var(--line)}.hrs .c b{color:var(--warn);background:var(--warn-fill);border-radius:99px;padding:1px 10px}
+  .lk{display:flex;gap:14px;align-items:center;padding:16px 20px 16px 16px}.lk span{display:block;color:var(--muted)}.lk :global(svg){color:var(--action);margin-left:14px}.av{width:46px;height:46px;border-radius:50%;background:linear-gradient(140deg,#789B94,#48655F);color:#fff;display:grid;place-content:center;font-style:normal;font-weight:600;font-size:18px}
+  .bars{width:220px;height:160px;padding:18px 18px 0;display:flex;align-items:flex-end;gap:10px}.bars i{flex:1;border-radius:6px 6px 0 0;background:var(--sage-line)}.bars .on{background:linear-gradient(#48655F,#789B94)}.ic{padding:24px}
+</style>

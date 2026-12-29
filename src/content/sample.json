@@ -1,0 +1,29 @@
+{
+  "business": "Saltmarsh & Co.",
+  "place": "Sample Harbor",
+  "score": 70.6,
+  "history": [64.4,64.3,64.3,64.7,65.2,65.7,65.7,65.2,64.6,64.2,66.2,66.9,67.3,67.4,67.2,69.5,69.5,69.6,69.7,69.6,69.8,70.2,70.7,70.9,71.0,70.8,70.6,70.5,70.4,70.3,70.6],
+  "historyStart": "2026-11-23",
+  "channelAddedIndex": 15,
+  "channelScores": { "Website": 69.2, "SEO": 56.4, "Brand & content": 80.0, "Reputation": 75.0, "CRM & sales": 72.4 },
+  "why": {
+    "day": { "label": "Last day", "from": ["Score on Dec 22", "70.3"], "rows": [["Website", "+0.6", "Your site opens faster on a phone"], ["Reputation", "−0.3", "Fewer reviews got a reply within 7 days"]], "added": [], "total": "+0.3" },
+    "month": { "label": "30 days", "from": ["Score on Nov 23", "64.4"], "rows": [["SEO", "+2.5", "Business details for Google were added to your site"], ["Website", "+1.5", "Your site opens faster on a phone"], ["CRM & sales", "+1.0", "More inquiries answered within a day"], ["Reputation", "−1.1", "Review replies got slower"]], "added": [["Brand & content", "+2.3", "Scored for the first time on Dec 8"]], "total": "+3.9" }
+  },
+  "grid": [[9,8,12,18,null],[7,4,6,14,19],[5,3,2,9,16],[11,10,8,13,17],[14,12,15,20,null]],
+  "neighbors": [
+    ["Saltmarsh & Co.", 44, 69.2, 75, 80],
+    ["Copper Lantern Studio", 61, 58.4, 82, 100],
+    ["Plum Street Supply", 52, 73.6, 38, 80],
+    ["The Idle Fern", 27, null, 64, 60]
+  ],
+  "websiteChecks": [
+    ["Speed on a phone", "The largest files are photos", 48, 40],
+    ["Easy to use for everyone", "Two photos have no description", 90, 20],
+    ["Products or services", "On your home page", 100, 8],
+    ["Booking or order link", "Found", 100, 8],
+    ["Tap-to-call phone", "Confirmed missing", 0, 8],
+    ["Opening hours", "Found", 100, 8],
+    ["Address", "Found", 100, 8]
+  ]
+}

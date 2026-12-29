@@ -1,0 +1,37 @@
+---
+// Moving row of customer logos. Edit src/content/customers.json, files go in public/customers/.
+// No real logos yet: made-up demo logos show only while draft notes are on; the live site hides the section.
+import c from '../content/customers.json';
+import site from '../content/site.json';
+const real = c.logos.length > 0;
+const base = real ? c.logos : c.demoLogos;
+// Repeat a short list so one set is always wider than the screen.
+const set = Array.from({ length: Math.ceil(12 / base.length) }, () => base).flat();
+---
+{(real || site.showDraftNotes) && <section class="logos" aria-label={c.title}>
+  <div class="wrap top"><p>{c.title}</p>
+    <button type="button" aria-label="Pause the moving logos" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="pa" d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path class="pl" d="M5 3l8 5-8 5z" fill="currentColor" /></svg></button></div>
+  <div class="view"><div class="track" style={`--t:${set.length * 4.5}s`}>
+    {[0, 1].map((k) => <ul aria-hidden={k ? 'true' : undefined}>{set.map((l, i) => <li aria-hidden={!k && (i >= base.length) ? 'true' : undefined}><img src={`/customers/${l.file}`} alt={!k && i < base.length ? l.name : ''} height="40" decoding="async" /></li>)}</ul>)}
+  </div></div>
+  {!real && <div class="wrap"><p class="draft">Draft: these are made-up demo logos, not real customers. They are replaced by real ones and never show on the live site.</p></div>}
+</section>}
+<script>
+  document.querySelectorAll('.logos button').forEach((b) => b.addEventListener('click', () => {
+    const on = b.closest('.logos')!.classList.toggle('stop');
+    b.setAttribute('aria-pressed', String(on));
+  }));
+</script>
+<style>
+  .logos{padding-block:8px clamp(48px,6vw,80px)}
+  .top{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px}.top p{font-weight:600;font-size:clamp(20px,1.8vw,24px);line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
+  button{width:44px;height:44px;display:grid;place-content:center;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}button:hover{background:var(--soft);color:var(--action)}.pl,.stop .pa{display:none}.stop .pl{display:block}
+  .view{overflow:hidden;max-width:1440px;margin-inline:auto;mask-image:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
+  .track{display:flex;width:max-content}ul{display:flex;flex:none}
+  li{display:grid;place-items:center;height:56px;margin-right:clamp(40px,5vw,72px)}
+  img{height:40px;width:auto;max-width:100%;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s}li:hover img{filter:none;opacity:1}
+  .draft{margin-top:20px;text-align:center}
+  :global(.anim) .track{animation:slide var(--t) linear infinite}.logos:hover .track,.stop .track{animation-play-state:paused!important}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  :global(html:not(.anim)) .view{overflow-x:auto}:global(html:not(.anim)) button,:global(html:not(.anim)) ul+ul{display:none}
+</style>

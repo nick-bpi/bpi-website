@@ -1,0 +1,41 @@
+---
+import s from '../content/sample.json';
+const data = JSON.stringify({ h: s.history, start: s.historyStart, cut: s.channelAddedIndex });
+---
+<div class="ui hist" data-a data-h={data}>
+  <div class="bar"><div><p><b>BPI score</b> <span class="tag">Sample</span></p><p class="v num"><b id="hv">{s.score}</b><span id="hd" class="muted">Dec 23, 2026</span></p></div>
+    <div class="seg" role="group" aria-label="Range"><button type="button" data-r="7" aria-pressed="false">7 days</button><button type="button" data-r="30" aria-pressed="true">30 days</button></div></div>
+  <svg id="hs" height="320" role="img" aria-label="Sample score history. It starts at 64.4 on November 23 and ends at 70.6 on December 23. Brand and content was added on December 8."></svg>
+  <p class="muted n">Highest 71.0 on Dec 17, lowest 64.2 on Dec 2. Brand & content was added on Dec 8, so that jump is not counted as growth.</p>
+</div>
+<script>
+  const box = document.querySelector<HTMLElement>('.hist')!, svg = document.getElementById('hs')!;
+  const { h, start, cut } = JSON.parse(box.dataset.h!) as { h: number[]; start: string; cut: number };
+  const [y0, m0, d0] = start.split('-').map(Number);
+  const day = (i: number, y = false) => new Date(y0, m0 - 1, d0 + i).toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(y && { year: 'numeric' }) });
+  const val = document.getElementById('hv')!, dt = document.getElementById('hd')!;
+  let range = 30, hot = -1;
+  const draw = () => {
+    const W = svg.clientWidth, H = 320, R = 38, B = 30, from = h.length - 1 - range, v = h.slice(from);
+    const lo = Math.floor(Math.min(...v)) - (range > 7 ? 1 : 0), hi = Math.ceil(Math.max(...v)) + 1;
+    const X = (i: number) => 6 + ((i - from) / range) * (W - R - 14), Y = (n: number) => 12 + ((hi - n) / (hi - lo)) * (H - B - 12);
+    const seg = (a: number, b: number) => 'M' + h.slice(a, b).map((n, k) => `${X(a + k).toFixed(1)} ${Y(n).toFixed(1)}`).join('L');
+    let o = '';
+    const step = hi - lo > 5 ? 2 : 1;
+    for (let n = Math.ceil(lo / step) * step; n <= hi; n += step) o += `<path d="M0 ${Y(n)}H${W - R}" stroke="#DDE5E1"/><text x="${W}" y="${Y(n) + 5}" text-anchor="end">${n}</text>`;
+    const split = cut > from;
+    if (split) o += `<path d="${seg(from, cut)}" class="l"/><path d="M${X(cut)} 12V${H - B}" stroke="#26332F" stroke-dasharray="3 5"/><text x="${X(cut) + 8}" y="${H - B - 10}">Channel added</text>`;
+    o += `<path d="${seg(split ? cut : from, h.length)}" class="l"/>`;
+    const k = hot < 0 ? h.length - 1 : hot;
+    o += `<circle cx="${X(k)}" cy="${Y(h[k])}" r="6" fill="#48655F" stroke="#fff" stroke-width="3"/><text x="0" y="${H - 6}">${day(from)}</text><text x="${W - R}" y="${H - 6}" text-anchor="end">${day(h.length - 1)}</text>`;
+    svg.innerHTML = o; val.textContent = h[k].toFixed(1); dt.textContent = day(k, true);
+  };
+  svg.addEventListener('pointermove', (e) => { const r = svg.getBoundingClientRect(), from = h.length - 1 - range; hot = Math.max(from, Math.min(h.length - 1, from + Math.round(((e.clientX - r.left - 6) / (r.width - 52)) * range))); draw(); });
+  svg.addEventListener('pointerleave', () => { hot = -1; draw(); });
+  box.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) => b.addEventListener('click', () => { range = +b.dataset.r!; hot = -1; box.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); draw(); }));
+  const ro = new ResizeObserver(draw); ro.observe(svg);
+</script>
+<style>
+  .hist{padding:clamp(20px,3vw,32px)}.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:start;margin-bottom:20px}.v span{margin-left:12px}.v b{font-weight:600;font-size:56px;letter-spacing:-.05em;line-height:1.1}
+  svg{width:100%;touch-action:pan-y}svg :global(text){font-size:14px;fill:var(--muted)}svg :global(.l){fill:none;stroke:var(--action);stroke-width:2.500;stroke-linejoin:round}.n{font-size:15px;margin-top:16px}
+</style>

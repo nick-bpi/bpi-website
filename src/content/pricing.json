@@ -1,0 +1,55 @@
+{
+  "metaTitle": "Pricing | BPI",
+  "metaDescription": "One plan, everything included. $399 a month, or $199 a month for the first businesses to join BPI. Every channel, every tool, one price.",
+  "title": "One price, everything in it.",
+  "text": "No tiers to compare, no add-ons and no per-channel charges. Every business gets the whole of BPI for one monthly price.",
+  "plan": {
+    "name": "BPI complete",
+    "badge": "Launch offer",
+    "price": "199",
+    "fullPrice": "399",
+    "unit": "a month",
+    "save": "Save $200 a month",
+    "offerLine": "The standard price is $399 a month. The first businesses to join BPI pay $199.",
+    "scope": "One business location.",
+    "ctaNote": "A demo first. Billing is only set up once you have seen your own score.",
+    "perksLabel": "Everything included",
+    "perks": [
+      "Every channel BPI watches",
+      "Your score, and the reason it moved",
+      "Fixes in order of what helps most",
+      "Your neighbors, side by side",
+      "Inquiries, creators and events",
+      "Your whole team, at no extra cost"
+    ]
+  },
+  "assurances": [
+    { "i": "tag", "h": "One price, not three", "t": "There is no bigger plan holding the useful parts. What you see is everything BPI does." },
+    { "i": "grid", "h": "No charge per channel", "t": "Every channel is watched for the same price. The ones you don't use are left out of your score and cost nothing." },
+    { "i": "plus", "h": "New channels cost nothing extra", "t": "Four more channels are on the way. When they arrive they are simply added to your account." },
+    { "i": "eye", "h": "See your score before you pay", "t": "You see your own score in the demo. Billing is only set up if you decide to carry on." }
+  ],
+  "channels": {
+    "title": "Every channel, in the price.",
+    "text": "Eight are live today and four are on the way. The price is the same either way.",
+    "fine": "Channels marked coming soon are included as soon as they launch, at no extra cost."
+  },
+  "tools": {
+    "title": "And the tools you work in.",
+    "text": "Not just a score. The everyday jobs live inside BPI too."
+  },
+  "versus": {
+    "title": "Instead of separate tools.",
+    "text": "One subscription in place of the logins, spreadsheets and guesswork."
+  },
+  "faqs": [
+    { "q": "What does BPI cost?", "a": "$399 a month for one business location. While the launch offer lasts, the first businesses to join pay $199 a month instead." },
+    { "q": "Is there more than one plan?", "a": "No. One plan, with every channel and every tool in it. There is nothing else to buy and nothing to upgrade to." },
+    { "q": "Do I pay more if I use more channels?", "a": "No. Every channel is included in the price. Channels you don't use cost nothing and don't lower your score." },
+    { "q": "What happens when the four remaining channels launch?", "a": "They are added to your account at no extra cost. The price does not change as BPI grows." },
+    { "q": "Does my team cost extra?", "a": "No. Invite as many people as you need and choose what each person can see and do." },
+    { "q": "What if I have more than one location?", "a": "The price above is for one business location. Tell us how many you have when you book a demo and we'll work it out with you." },
+    { "q": "Do I have to pay to see my score?", "a": "No. You see your own score in the demo first. Billing is only set up afterwards, if you want to carry on." }
+  ],
+  "draftNote": "Draft: $399 standard and $199 launch offer confirmed by Nick. Still to confirm before launch: how many businesses the $199 offer covers and whether they keep that rate afterwards, contract length and notice period, whether there is a setup fee, how extra locations are priced, and whether prices exclude sales tax. A month-to-month, cancel-anytime line would sit well under the price once Nick confirms it."
+}

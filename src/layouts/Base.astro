@@ -1,0 +1,41 @@
+---
+import '@fontsource-variable/inter/opsz.css';
+import '../styles/global.css';
+import '../styles/motion.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../content/site.json';
+const { title, description, noindex = false } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const nav = [['Product', '/features/'], ['How it works', '/how-it-works/'], ['Pricing', '/pricing/'], ['Resources', '', [
+  ['Blog', '/blog/', 'Short, practical guides', 'PR'], ['Help center', '/help/', 'Answers about using BPI', 'help']]], ['Company', '/about/']];
+const c = site.company, same = site.social.map((s) => s.url).filter(Boolean);
+const ld = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Organization', '@id': site.domain + '/#org', name: 'Breakpoint Intelligence', alternateName: 'BPI', url: site.domain, logo: site.domain + '/logo-light.png',
+    ...(c.legalName && { legalName: c.legalName }), ...(c.address && { address: c.address }), ...(c.email && { email: c.email }), ...(c.phone && { telephone: c.phone }), ...(same.length && { sameAs: same }) },
+  { '@type': 'WebSite', name: 'BPI', url: site.domain, publisher: { '@id': site.domain + '/#org' } } ] };
+---
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script is:inline>if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('anim')</script>
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={url} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} />
+  <meta property="og:url" content={url} /><meta property="og:image" content={site.domain + '/og.png'} /><meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header nav={nav} />
+  <main id="main"><slot /></main>
+  <Footer />
+  <script>import '../scripts/motion.ts'; import '../scripts/waves.ts';</script>
+</body>
+</html>

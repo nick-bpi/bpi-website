@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Story from '../components/Story.astro';
+import Bento from '../components/Bento.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Closing from '../components/Closing.astro';
+import Icon from '../components/Icon.astro';
+import home from '../content/home.json';
+import faqs from '../content/faqs.json';
+const ic = ['gap', 'scale', 'trace', 'lock'];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) };
+---
+<Base title={home.metaTitle} description={home.metaDescription}>
+  <Hero />
+  <section class="wrap say"><p>{home.hero.tagline} <span>{home.problem.title}</span></p></section>
+  <section class="wrap" id="how"><Story /></section>
+  <section class="wrap sec"><h2 class="two">Built for the way businesses grow. <span>Search, reviews, requests, creators and events, side by side.</span></h2><Bento /></section>
+  <Testimonials />
+  <section class="wrap trust"><h2 class="two">{home.trust.title}</h2><dl>{home.trust.points.map((p, i) => <div><Icon n={ic[i]} /><dt>{p.title}</dt><dd>{p.text}</dd></div>)}</dl></section>
+  <section class="wrap sec qa"><h2>Questions and answers</h2><div>{faqs.map((x) => <details><summary>{x.q}</summary><p>{x.a}</p></details>)}</div></section>
+  <Closing />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd).replace(/</g, '\\u003c')} />
+</Base>
+<style>
+  .say{padding-block:clamp(80px,11vw,168px)}.say p{font-size:clamp(30px,4.600vw,62px);line-height:1.08;letter-spacing:-.04em;font-weight:600;max-width:25ch;text-wrap:balance}.say span{color:#82918B}
+  .two{max-width:20ch;margin-bottom:clamp(32px,4vw,56px)}.two span{color:#76867f}.sec .two{max-width:26ch}
+  .trust dl{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}.trust dl div{padding:32px 28px 40px;border-left:1px solid var(--line)}.trust dl div:last-child{border-right:1px solid var(--line)}.trust :global(svg){width:26px;height:26px;color:var(--action);margin-bottom:44px}dt{font-weight:600;font-size:18px;letter-spacing:-.01em}dd{color:var(--muted);margin-top:4px}
+  .qa{display:grid;grid-template-columns:4fr 7fr;gap:32px clamp(32px,6vw,88px)}
+  details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:18px;letter-spacing:-.01em;padding:22px 48px 22px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+  summary::before,summary::after{content:'';position:absolute;right:8px;top:50%;width:14px;height:1.500px;background:var(--action);transition:transform .2s}summary::after{transform:rotate(90deg)}[open] summary::after{transform:none}details p{padding:0 48px 24px 0;color:var(--muted);max-width:62ch}
+  @media(max-width:920px){.qa{grid-template-columns:1fr}.trust dl{grid-template-columns:1fr 1fr}.trust dl div{border-right:1px solid var(--line);margin-right:-1px}.trust dl div:nth-child(n+3){border-top:1px solid var(--line)}.trust :global(svg){margin-bottom:24px}}
+  @media(max-width:520px){.trust dl{grid-template-columns:1fr}.trust dl div+div{border-top:1px solid var(--line)}.trust dl div{padding:24px 20px}}
+</style>

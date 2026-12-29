@@ -1,0 +1,29 @@
+---
+// Features menu panel. Channels come from channels.json.
+import Icon from './Icon.astro';
+import channels from '../content/channels.json';
+import site from '../content/site.json';
+import s from '../content/sample.json';
+const slug = (n) => n.toLowerCase().replace(/[^a-z]+/g, '-');
+const main = [['overview', 'The BPI score', 'One number, updated every day', 'score'], ['rivals', 'You and your neighbors', 'How you compare nearby', 'nearby'], ['actions', 'Fixes and tasks', 'What to do first, and if it worked', 'fixes'], ['CRM & sales', 'Working tools', 'Requests, creators, events, team', 'tools']];
+---
+<div class="mega" id="mega">
+  <div class="a"><p class="h">What BPI does</p>{main.map(([ic, t, d, k]) => <a href={`/features/#${k}`}><i><Icon n={ic} /></i><span><b>{t}</b><small>{d}</small></span></a>)}</div>
+  <div class="b"><p class="h">Channels</p><div>{channels.filter((c) => c.status !== 'hidden').map((c) => <a href={`/features/#channel-${slug(c.name)}`}><Icon n={c.name} /><span>{c.name}</span>{c.status === 'soon' && <em>Soon</em>}</a>)}</div></div>
+  <div class="c"><div class="sc num" aria-hidden="true"><span>BPI score</span><strong>{s.score}</strong><svg viewBox="0 0 200 50"><path d="M2 42c20 2 28-10 46-10s22 8 38 4 24-20 44-18 34-8 68-12" fill="none" stroke="#48655F" stroke-width="2.500" stroke-linecap="round"/></svg><small>Sample</small></div><p><b>See it with your questions answered.</b></p><a class="btn small" href="/book-a-demo/">{site.mainButton}</a></div>
+  <a class="all" href="/features/">See all features</a>
+</div>
+<style>
+  .mega{position:absolute;top:calc(100% + 40px);left:50%;width:min(1080px,calc(100vw - 2*var(--gut)));display:grid;grid-template-columns:1.150fr 1.350fr .9fr;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 40px 80px -24px #26332f52,0 8px 24px -8px #26332f1f;visibility:hidden;opacity:0;transform:translate(-50%,-8px);transition:opacity .18s,transform .22s cubic-bezier(.2,.7,.2,1),visibility .18s}
+  .mega::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:44px}:global(.stuck) .mega{top:calc(100% + 24px)}:global(.mi.on) .mega{visibility:visible;opacity:1;transform:translate(-50%,0)}
+  .mega>div{padding:22px}.h{font-size:14px;color:var(--muted);padding:0 10px 8px}
+  a:not(.btn){text-decoration:none;color:var(--ink);border-radius:12px;transition:background .15s}a:not(.btn):hover{background:var(--raised)}
+  .a>a{display:flex;gap:14px;align-items:center;padding:10px}.a i{width:42px;height:42px;flex:none;border-radius:11px;background:var(--soft);color:var(--action);display:grid;place-content:center}.a b{display:block;font-weight:600;line-height:1.3}.a small{font-size:14px;color:var(--muted);line-height:1.35;display:block}
+  .b{border-left:1px solid var(--line)}.b>div{display:grid;grid-template-columns:1fr 1fr}.b a{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 10px;font-weight:500;font-size:15px;white-space:nowrap}.b :global(svg){width:19px;color:var(--action);flex:none}.b em{font-style:normal;font-size:13px;color:var(--warn)}
+  .c{background:linear-gradient(160deg,#EDF3F0,#C9DBD4);border-radius:0 19px 0 0;display:grid;gap:14px;align-content:center}.c b{font-weight:600;font-size:17px;line-height:1.3}
+  .sc{background:#fff;border-radius:14px;padding:16px;position:relative;box-shadow:0 16px 32px -16px #26332f59;line-height:1.2}.sc span,.sc small{font-size:13px;color:var(--muted)}.sc small{position:absolute;right:16px;top:16px;color:var(--action)}.sc strong{display:block;font-size:38px;font-weight:600;letter-spacing:-.045em}
+  .all{grid-column:1/-1;border-top:1px solid var(--line);border-radius:0 0 19px 19px!important;padding:14px 32px;font-weight:600;color:var(--action)!important}.all::after{content:' →'}
+  @media(max-width:960px){.mega,:global(.stuck) .mega{position:static;width:auto;display:none;border:0;box-shadow:none;border-radius:0;transform:none!important;transition:none;padding-bottom:8px}:global(.mi.on) .mega{display:block}.mega>div{padding:8px 0;border:0}.mega .c{display:none}.all{border:0;padding:12px 10px;display:block}}
+  @media(max-width:480px){.b a{font-size:14px;gap:6px;padding:0 0 0 8px;letter-spacing:-.01em}.b>div{grid-template-columns:1fr 1fr;margin-right:-8px}.b a :global(svg){width:17px}.b a>span,.b em{flex:none}.b em{font-size:12px}}
+  @media(max-width:379px){.b>div{grid-template-columns:1fr}}
+</style>

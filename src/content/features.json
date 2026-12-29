@@ -1,0 +1,19 @@
+{
+  "metaTitle": "Features | BPI",
+  "metaDescription": "The BPI score, the reasons behind every change, a local comparison and heat map, clear fixes, and tools for inquiries, creators, events and your team.",
+  "title": "Everything BPI checks, explains and helps you fix.",
+  "text": "Made for business owners, in plain words. Nothing technical to set up, and nothing for your team to count by hand.",
+  "tools": [
+    { "name": "Inquiry form and inbox", "status": "launch", "text": "Customers ask about quotes, bookings or events through a simple form. Requests arrive in one inbox and can be given to a team member. If nobody answers within 4 hours, BPI sends a reminder." },
+    { "name": "Creator links", "status": "launch", "text": "Each creator gets a personal link and QR code. You see the visits, and how many came from nearby." },
+    { "name": "Event tracking", "status": "launch", "text": "Each event gets its own link and QR code, plus advice on which event to repeat." },
+    { "name": "Team access", "status": "launch", "text": "Invite your team and choose what each person can see and do." }
+  ],
+  "versus": [
+    ["Several logins, each with its own numbers", "One dashboard and one score"],
+    ["Charts without an explanation", "The reason beside every change"],
+    ["Long lists of problems", "The most useful fixes first"],
+    ["Hard to see whether the work paid off", "Before and after for each finished fix"],
+    ["Made for marketing experts", "Made for business owners, in plain words"]
+  ]
+}

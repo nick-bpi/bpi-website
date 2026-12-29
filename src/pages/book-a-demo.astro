@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../content/site.json';
+const fields = [['business', 'Business name', 'text', 'organization', true], ['website', 'Website', 'text', 'url', true], ['name', 'Your name', 'text', 'name', true], ['email', 'Email', 'email', 'email', true]];
+---
+<Base title={`${site.mainButton} | BPI`} description="Book a demo of BPI and see how your business's online marketing becomes one score, with the reasons and the next fix.">
+  <section class="bk"><canvas data-waves aria-hidden="true"></canvas><div class="wrap g">
+    <div class="l"><h1>Book a demo <span>of BPI.</span></h1><p class="lead">See how your marketing becomes one score, why it moves, and what to fix first. Tell us about your business and we'll email you to agree a time.</p>
+      <ol aria-label="What you'll see">
+        <li><div class="ui"><b class="num big">70.6</b><i class="bar"><s></s></i></div><p><b>Your score</b>One number for your marketing.</p></li>
+        <li><div class="ui num mv"><span>SEO <em>+2.5</em></span><span>Reviews <em class="down">−1.1</em></span></div><p><b>Why it moves</b>The reason behind every change.</p></li>
+        <li><div class="ui fx"><i></i><span>Answer the 6 open reviews</span></div><p><b>What to fix first</b>The most useful step comes first.</p></li></ol>
+      <p class="fine">Sample data. No preparation needed: your business name and website are enough.</p></div>
+    <div class="fr">    <form id="f" method="post" action={site.formEndpoint || undefined} data-endpoint={site.formEndpoint} novalidate>
+      {fields.map(([id, l, t, ac, r]) => <div><label for={id}>{l}</label><input id={id} name={id} type={t} autocomplete={ac} required={r} aria-describedby={`${id}-e`} inputmode={id === 'website' ? 'url' : undefined} /><p class="err" id={`${id}-e`} hidden></p></div>)}
+      <div><label for="time">When suits you best? <span class="muted">Optional</span></label><input id="time" name="preferred_time" type="text" placeholder="Tuesday morning, for example" autocomplete="off" /></div>
+      <div><label for="message">Anything we should know? <span class="muted">Optional</span></label><textarea id="message" name="message" rows="3"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_fax" tabindex="-1" autocomplete="off" /></label></div>
+      <button class="btn" type="submit">{site.mainButton}</button>
+      <p id="out" role="status"></p>
+      {site.showDraftNotes && !site.formEndpoint && <p class="draft">Draft: this form sends nothing yet. Nick decides which email address receives the requests.</p>}
+    </form></div>
+  </div></section>
+</Base>
+<script>
+  const f = document.getElementById('f') as HTMLFormElement, out = document.getElementById('out')!, btn = f.querySelector('button')!;
+  const check = (i: HTMLInputElement) => {
+    const l = f.querySelector(`label[for=${i.id}]`)!.textContent!.toLowerCase(), v = i.value.trim();
+    const m = !v ? `Enter your ${l.replace('your ', '')}.` : i.id === 'email' && !i.validity.valid ? 'Enter an email address like name@example.com.' : i.id === 'website' && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test(v) ? 'Enter a website like example.com.' : '';
+    const e = document.getElementById(i.id + '-e')!; e.textContent = m; e.hidden = !m; i.setAttribute('aria-invalid', String(!!m)); return !m;
+  };
+  const req = [...f.querySelectorAll<HTMLInputElement>('input[required]')];
+  req.forEach((i) => i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') === 'true') check(i); }));
+  // Address carried over from the closing section on other pages.
+  const site = new URLSearchParams(location.search).get('website')?.trim(), w = f.querySelector<HTMLInputElement>('#website')!;
+  if (site && !w.value) w.value = site.slice(0, 200);
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault(); out.textContent = '';
+    const bad = req.filter((i) => !check(i)); if (bad.length) return bad[0].focus();
+    if (!f.dataset.endpoint) { out.textContent = "This form isn't connected yet. Nothing was sent."; return; }
+    btn.disabled = true; out.textContent = 'Sending...';
+    try {
+      const r = await fetch(f.dataset.endpoint, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      if (!r.ok) throw 0;
+      f.reset(); out.textContent = "Thank you. We have your demo request and will email you to agree a time.";
+    } catch { out.textContent = "Your request wasn't sent. Check your connection and try again."; }
+    btn.disabled = false;
+  });
+</script>
+<style>
+  .bk{position:relative;margin-top:-108px;padding:calc(108px + clamp(32px,5vw,72px)) 0 var(--sec);background:linear-gradient(#fff,#E3EDE9 60%,#F5F7F6);overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(90deg,#0003,#0004 40%,#000)}
+  .g{position:relative;display:grid;grid-template-columns:1fr minmax(0,540px);gap:48px clamp(40px,7vw,104px);align-items:start}
+  .l{display:grid;gap:24px}h1{font-size:clamp(40px,5.400vw,74px);letter-spacing:-.042em;line-height:1.02}h1 span{color:#5D7A73;display:block}.lead{color:#4c5954}
+  ol{display:grid;gap:12px;margin-top:12px;max-width:520px}li{display:grid;grid-template-columns:196px 1fr;gap:20px;align-items:center}li p{color:#4c5954;line-height:1.4;font-size:15px}li p b{display:block;color:var(--ink);font-weight:600;font-size:17px}
+  .ui{min-height:84px;padding:14px 16px;display:grid;align-content:center;gap:8px;border-radius:14px;font-size:14px;line-height:1.3}.big{font-size:32px;font-weight:600;letter-spacing:-.045em;line-height:1}.bar{height:6px;border-radius:3px;background:var(--raised);overflow:hidden}.bar s{display:block;height:100%;width:70.600%;background:var(--sage);border-radius:3px}
+  .mv span{display:flex;justify-content:space-between;font-weight:500}.mv em{font-style:normal;font-weight:600;color:var(--action)}.mv .down{color:var(--down)}.fx{grid-template-columns:18px 1fr;align-items:center;font-weight:500}.fx i{width:18px;height:18px;border-radius:6px;border:1.500px solid var(--sage)}
+  .fine{font-size:14px;color:#4c5954}
+  .fr{padding:10px;border-radius:24px;background:#ffffff80;border:1px solid #ffffffb3;box-shadow:0 0 0 1px #26332f14,0 40px 80px -24px #26332f47}
+  form{padding:clamp(20px,3vw,36px);display:grid;gap:20px;background:#fff;border-radius:16px;border:1px solid var(--line)}label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}label .muted{font-weight:400}
+  input,textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid #82918B;border-radius:10px;background:#fff;transition:box-shadow .15s}input:focus,textarea:focus{outline:2px solid var(--action);outline-offset:0;box-shadow:0 0 0 5px #48655f26}input::placeholder{color:var(--muted);opacity:1}[aria-invalid=true]{border-color:var(--down)}.err{color:var(--down);font-size:15px;margin-top:6px}
+  .hp{position:absolute;left:-9999px}#out:empty{display:none}#out{font-weight:500}.btn{min-height:54px}
+  @media(max-width:960px){.g{grid-template-columns:1fr}.fr{max-width:600px;order:0}}@media(max-width:480px){li{grid-template-columns:150px 1fr;gap:14px}.fr{padding:6px;border-radius:20px}}
+</style>

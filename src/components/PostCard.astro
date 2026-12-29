@@ -1,0 +1,11 @@
+---
+import Cover from './Cover.astro';
+const { post, min, h = 'h2' } = Astro.props; const H = h;
+---
+<article class="pc" data-topic={post.data.topic}><div class="c"><Cover channel={post.data.channel} /></div>
+  <div class="t"><p class="m"><span class="tag">{post.data.topic}</span>{min} min read</p><H><a href={`/blog/${post.id}/`}>{post.data.title}</a></H><p class="d">{post.data.description}</p></div></article>
+<style>
+  .pc{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden;transition:box-shadow .25s,border-color .25s}.pc:hover{border-color:var(--sage-line);box-shadow:0 24px 48px -24px #26332f4d}
+  .c{padding:12px 12px 0}.t{padding:20px 24px 26px;display:grid;gap:10px;align-content:start}.m{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}.d{color:var(--muted)}
+  h2,h3{font-size:22px;line-height:1.22;letter-spacing:-.025em;font-weight:600}a{color:inherit;text-decoration:none}a::after{content:'';position:absolute;inset:0;border-radius:20px}.pc:hover a{color:var(--action)}a:focus-visible{outline:0}a:focus-visible::after{outline:3px solid var(--action);outline-offset:-3px}
+</style>

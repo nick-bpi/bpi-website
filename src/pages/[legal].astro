@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import legal from '../content/legal.json';
+export const getStaticPaths = () => Object.entries(legal).map(([k, v]) => ({ params: { legal: k }, props: v }));
+const { title, sections } = Astro.props;
+---
+<Base title={`${title} | BPI`} description={`${title} for BPI, Breakpoint Intelligence.`} noindex={!sections.length}>
+  <PageHero title={title} /><article class="wrap">
+    {sections.map((s) => <section><h2>{s.heading}</h2>{s.paragraphs.map((p) => <p>{p}</p>)}</section>)}
+    {!sections.length && <p class="draft">Draft: this text is still to come, checked by a legal professional. It must be in place before launch.</p>}
+  </article>
+</Base>
+<style>article{padding-block:0 var(--sec);display:grid;gap:32px}article>*{width:min(70ch,100%);margin-inline:auto}h2{font-size:24px;margin-bottom:12px}p+p{margin-top:12px}</style>

@@ -1,0 +1,87 @@
+---
+import Mega from './Mega.astro';
+import Drop from './Drop.astro';
+import site from '../content/site.json';
+const { nav } = Astro.props;
+const here = Astro.url.pathname;
+---
+<i id="top-mark" aria-hidden="true"></i>
+<header id="site-head"><div class="wrap in">
+  <a class="logo" href="/" aria-label="BPI, Breakpoint Intelligence, home"><img src="/logo-light.webp" width="220" height="76" alt="" fetchpriority="high" /></a>
+  <nav id="nav" aria-label="Main">
+    {nav.map(([t, h, kids]) => { if (kids) return <div class="mi rel"><button class:list={['nl', 'tg', { cur: kids.some((k) => here.startsWith(k[1])) }]} type="button" aria-expanded="false" aria-controls={`drop-${t.toLowerCase()}`}>{t}<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.500 4.500 6 8l3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg></button><Drop id={`drop-${t.toLowerCase()}`} links={kids} /></div>;
+      const cur = here === h ? 'page' : h !== '/' && here.startsWith(h) ? 'true' : undefined; return h === '/features/'
+      ? <div class="mi"><a class="nl" href={h} aria-current={cur}>{t}</a><button class="chev" type="button" aria-label="Show product menu" aria-expanded="false" aria-controls="mega"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.500 4.500 6 8l3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg></button><Mega /></div>
+      : <a class="nl" href={h} aria-current={cur}>{t}</a>; })}
+    <a class="in-menu nl" href={site.loginUrl}>Log in</a>
+    <a class="in-menu btn" href="/book-a-demo/">{site.mainButton}</a>
+  </nav>
+  <div class="acts"><a class="login" href={site.loginUrl}>Log in</a><a class="btn small cta" href="/book-a-demo/">{site.mainButton}</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button></div>
+</div><span class="prog" aria-hidden="true"></span></header>
+<script>
+  const h = document.getElementById('site-head')!, b = h.querySelector<HTMLButtonElement>('.menu')!, n = document.getElementById('nav')!;
+  const set = (o: boolean) => { b.setAttribute('aria-expanded', String(o)); h.classList.toggle('open', o); };
+  const isOpen = () => h.classList.contains('open');
+  b.addEventListener('click', () => set(!isOpen()));
+  n.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+  document.addEventListener('click', (e) => { if (isOpen() && !h.contains(e.target as Node)) set(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { set(false); b.focus(); } });
+  // Dropdown menus: each opens on hover with a mouse, on the arrow button for touch and keyboard.
+  const wide = matchMedia('(min-width:961px)'), closers: ((o: boolean) => void)[] = [];
+  h.querySelectorAll<HTMLElement>('.mi').forEach((mi) => {
+  const cb = mi.querySelector<HTMLButtonElement>('button[aria-controls]')!;
+  let timer = 0, hovered = 0;
+  const mega = (o: boolean) => { clearTimeout(timer); if (o) closers.forEach((c) => c !== mega && c(false)); mi.classList.toggle('on', o); cb.setAttribute('aria-expanded', String(o)); };
+  closers.push(mega);
+  // Only the menu item opens the panel; the panel itself just keeps it open.
+  mi.addEventListener('pointerenter', () => clearTimeout(timer));
+  new Set([mi.querySelector<HTMLElement>('.nl')!, cb]).forEach((el) => el.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse' || !wide.matches) return; clearTimeout(timer); timer = window.setTimeout(() => { if (!mi.classList.contains('on')) hovered = Date.now(); mega(true); }, 90); }));
+  mi.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse' || !wide.matches) return; clearTimeout(timer); timer = window.setTimeout(() => mega(false), 220); });
+  // A click right after hover opened the menu should not close it again.
+  cb.addEventListener('click', () => mega(!mi.classList.contains('on') || Date.now() - hovered < 500));
+  mi.addEventListener('focusout', (e) => { if (wide.matches && e.relatedTarget && !mi.contains(e.relatedTarget as Node)) mega(false); });
+  mi.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => mega(false)));
+  document.addEventListener('pointerdown', (e) => { if (wide.matches && !mi.contains(e.target as Node)) mega(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && mi.classList.contains('on') && wide.matches) { const inside = mi.contains(document.activeElement); mega(false); if (inside) cb.focus(); } });
+  wide.addEventListener('change', () => mega(false));
+  });
+  const io = new IntersectionObserver((es) => h.classList.toggle('stuck', !es[es.length - 1].isIntersecting)); io.observe(document.getElementById('top-mark')!);
+</script>
+<style>
+  /* The bar is 108px tall and sticks 32px above the screen edge, so it shows as 76px without moving the page. */
+  #top-mark{position:absolute;top:0;height:24px;width:1px}
+  header{position:sticky;top:-32px;height:108px;z-index:20;background:#fff0;border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+  .stuck{background:#fffffff2;border-color:var(--line);box-shadow:0 8px 24px #26332f12}
+  @supports(backdrop-filter:blur(1px)){.stuck{background:#ffffffe0;backdrop-filter:blur(14px)}}
+  .in{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+  .logo,nav,.acts{transition:transform .25s ease}
+  .logo{justify-self:start;width:220px;transform-origin:left center}
+  .stuck .logo{transform:translateY(16px) scale(.727)}.stuck nav,.stuck .acts{transform:translateY(16px)}
+  nav{display:flex;gap:4px;position:relative}.mi{display:flex;align-items:center}.mi>.nl{padding-right:4px}.mi>.nl::after{right:4px!important}
+  .chev{width:28px;height:44px;display:grid;place-content:center;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}.chev svg{transition:transform .2s}.on .chev svg{transform:rotate(180deg)}
+  .rel{position:relative}.tg{border:0;background:none;font:inherit;cursor:pointer;gap:10px}.mi>.tg{padding-right:10px}.tg svg{transition:transform .2s}.on .tg svg{transform:rotate(180deg)}
+  nav .nl,.login{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap}
+  nav .nl::after{content:'';position:absolute;left:14px;right:14px;bottom:6px;height:3px;border-radius:2px;background:var(--sage);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+  nav .nl:hover::after,nav .nl[aria-current]::after,nav .cur::after{transform:scaleX(1)}nav .nl[aria-current],nav .cur{font-weight:700}
+  .acts{justify-self:end;display:flex;align-items:center;gap:8px}.login:hover{text-decoration:underline}
+  .cta{white-space:nowrap;flex:none}.menu{flex:none}
+  .in-menu,.menu{display:none!important}
+  .prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--sage);transform:scaleX(0);transform-origin:left}
+  @keyframes prog{to{transform:scaleX(1)}}
+  @supports (animation-timeline:scroll()){.prog{animation-name:prog;animation-duration:1ms;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:scroll(root)}}
+  @media(max-width:960px){
+    .in{grid-template-columns:auto 1fr;gap:8px}.login{display:none}
+    .menu{display:grid!important;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--sage-line);border-radius:8px;background:#fff;cursor:pointer}
+    .menu i,.menu i::before,.menu i::after{display:block;width:18px;height:2px;border-radius:1px;background:var(--ink);transition:transform .2s}
+    .menu i::before,.menu i::after{content:''}.menu i::before{transform:translateY(-6px)}.menu i::after{transform:translateY(4px)}
+    .open .menu i{background:none}.open .menu i::before{transform:rotate(45deg)}.open .menu i::after{transform:translateY(-2px) rotate(-45deg)}
+    nav{display:none;position:absolute;top:calc(100% + 8px);left:var(--gut);right:var(--gut);flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 16px 40px #26332f24;max-height:calc(100dvh - 124px);overflow:auto}
+    .stuck nav{transform:none;max-height:calc(100dvh - 92px)}.open nav{display:flex}
+    nav .nl{min-height:48px;font-size:18px}nav .nl::after{display:none}.mi{flex-wrap:wrap}.mi>.nl{flex:1}.chev{width:48px;height:48px}.mi>.tg{justify-content:space-between;padding-right:18px}.mi :global(.mega){flex-basis:100%}nav .nl[aria-current],nav .cur{background:var(--soft);border-radius:8px}
+    .in-menu{display:flex!important}.in-menu.btn{margin-top:8px}
+  }
+  /* On phones the button appears once the logo has condensed. */
+  @media(max-width:479px){header .cta{display:none}.stuck .logo{margin-right:-60px}}
+  @media(min-width:375px) and (max-width:479px){.stuck:not(.open) .cta{display:inline-flex;padding:0 10px;font-size:14px}}
+</style>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import HowMap from '../components/HowMap.astro';
+import HowSteps from '../components/HowSteps.astro';
+import Vis from '../components/Vis.astro';
+import Closing from '../components/Closing.astro';
+import c from '../content/how.json';
+import site from '../content/site.json';
+const r = c.rhythm, t = c.tools;
+---
+<Base title={c.metaTitle} description={c.metaDescription}>
+  <PageHero title={c.title} tail={c.tail} text={c.text}><a class="btn" href="/book-a-demo/">{site.mainButton}</a></PageHero>
+  <section class="wrap s"><h2 class="tt">{c.map.title} <span>{c.map.tail}</span></h2><HowMap /></section>
+  <section class="wrap s"><h2 class="tt">{c.stepsTitle} <span>{c.stepsTail}</span></h2><HowSteps /></section>
+  <section class="wrap s"><h2 class="tt">{r.title} <span>{r.tail}</span></h2>
+    <table class="stack rise" data-a><thead><tr><th scope="col"><span class="sr">When</span></th><th scope="col">BPI</th><th scope="col">You</th></tr></thead>
+      <tbody>{r.rows.map(([w, b, y]) => <tr><th scope="row">{w}</th><td class="b" data-l="BPI">{b}</td><td data-l="You">{y}</td></tr>)}</tbody></table>
+    <p class="fine">{r.note}</p></section>
+  <section class="wrap s" id="tools"><h2 class="tt">{t.title} <span>{t.tail}</span></h2>
+    <div class="tl">{t.items.map((x) => <article class="rise" data-a><Vis kind={x.kind} /><h3>{x.title}</h3><p>{x.text}</p></article>)}</div>
+    <p class="fine">All names and numbers on this page are samples. <a href="/features/">See every feature</a></p></section>
+  <Closing />
+</Base>
+<style>
+  .s{padding-bottom:var(--sec);scroll-margin-top:100px}.fine{color:var(--muted);font-size:14px;text-align:center;margin-top:20px}
+  table{border-collapse:separate;border-spacing:0;font-size:17px;line-height:1.45}th,td{padding:20px clamp(16px,2.200vw,28px)}thead th{font-size:16px;font-weight:600;color:var(--ink)}tbody th{padding-left:0;font-weight:600;width:27%}td{width:36.500%}
+  thead th:nth-child(2),.b{background:var(--soft)}thead th:nth-child(2){border-radius:16px 16px 0 0}tbody tr:last-child .b{border-radius:0 0 16px 16px}tbody tr:last-child>*{border-bottom:0}
+  .tl{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{border:1px solid var(--line);border-radius:20px;padding-bottom:26px;background:#fff}h3{padding:20px 24px 0}article p{padding:4px 24px 0;color:var(--muted)}
+  @media(max-width:700px){.tl{grid-template-columns:1fr}table{font-size:16px}tbody th,td,tbody tr:last-child .b{width:auto;padding:0;border:0;border-radius:0}.b{background:none}}
+</style>

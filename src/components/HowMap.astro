@@ -1,0 +1,38 @@
+---
+// The whole solution in one picture: inputs, the 12 channels and the score, and what comes out.
+import Icon from './Icon.astro';
+import c from '../content/how.json';
+import channels from '../content/channels.json';
+import s from '../content/sample.json';
+const m = c.map, list = channels.filter((x) => x.status !== 'hidden'), soon = list.some((x) => x.status === 'soon');
+const ys = (n) => Array.from({ length: n }, (_, i) => ((i + .5) / n) * 100);
+const L = ys(m.in.length).map((y) => `M0 ${y}C60 ${y} 40 50 100 50`), R = ys(m.out.length).map((y) => `M0 50C60 50 40 ${y} 100 ${y}`);
+---
+<div class="mp dots rise" data-a>
+  <p class="cap c1">What goes in</p><p class="cap c3">What BPI does</p><p class="cap c5">What you get</p>
+  <ul class="gi">{m.in.map((x) => <li><div class="nd"><i><Icon n={x.icon} /></i><div><b>{x.title}</b><span>{x.text}</span></div></div></li>)}</ul>
+  <div class="w w1" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">{L.map((d, i) => <><path d={d} /><path d={d} class="f" style={`animation-delay:${-i * 1.1}s`} /></>)}</svg></div>
+  <div class="ui core"><p class="t"><b>Checks {list.length} channels</b></p>
+    <ul>{list.map((x) => <li class={x.status}><Icon n={x.name} /><span>{x.name}</span></li>)}</ul>
+    {soon && <p class="lg"><i></i>Dashed: coming soon</p>}
+    <div class="sc"><div><b>One score</b><span>0 to 100, updated every day</span></div><strong class="num">{s.score}</strong><em class="tag">Sample</em></div></div>
+  <div class="w w2" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">{R.map((d, i) => <><path d={d} /><path d={d} class="f" style={`animation-delay:${-i * .9}s`} /></>)}</svg></div>
+  <ul class="go">{m.out.map((x) => <li><a class="nd" href={x.to}><i><Icon n={x.icon} /></i><div><b>{x.title}</b><span>{x.text}</span></div></a></li>)}</ul>
+  <div class="loop"><svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M2 7.500 6 3.500l4 4" fill="none" stroke="#48655F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><p>{m.loop}</p></div>
+</div>
+<style>
+  .mp{--g:clamp(48px,6vw,92px);display:grid;grid-template-columns:minmax(0,1fr) var(--g) minmax(0,1.250fr) var(--g) minmax(0,1fr);padding:clamp(20px,3.500vw,48px)}
+  .cap{font-weight:600;font-size:15px;margin-bottom:16px;grid-row:1}.c1{grid-column:1}.c3{grid-column:3}.c5{grid-column:5}
+  .gi,.go{display:flex;flex-direction:column;grid-row:2}.gi li,.go li{flex:1 1 0;display:flex;align-items:center}.mp .nd{width:100%}.gi{grid-column:1}.go{grid-column:5}
+  .nd{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-block:8px;box-shadow:0 12px 24px -16px #26332f59;line-height:1.35}.nd i{width:42px;height:42px;flex:none;border-radius:11px;background:var(--soft);color:var(--action);display:grid;place-content:center}.nd b{display:block;font-weight:600}.nd span{font-size:14px;color:var(--muted)}
+  a.nd{color:var(--ink);text-decoration:none;transition:border-color .15s}a.nd:hover{border-color:var(--sage)}
+  .w{grid-row:2;position:relative}.w svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}.w1{grid-column:2}.w2{grid-column:4}.w path{fill:none;stroke:#789B94;stroke-width:1.500;vector-effect:non-scaling-stroke}.w .f{stroke:var(--action);stroke-width:5;stroke-linecap:round;opacity:0}
+  :global(.anim) .w .f{opacity:1;stroke-dasharray:.1 220;animation:run 3.600s linear infinite}@keyframes run{to{stroke-dashoffset:-220.100}}
+  .core{grid-column:3;grid-row:2;align-self:center;padding:20px}.t{font-size:17px}.t b{font-weight:600}.core ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.core li{display:grid;justify-items:center;align-content:center;gap:6px;min-height:80px;padding:8px 4px;border-radius:10px;background:var(--soft);font-size:13px;line-height:1.2;font-weight:500;text-align:center}.core li :global(svg){width:20px;height:20px;color:var(--action)}.core .soon{background:none;border:1px dashed #9DB3AC;color:var(--muted)}
+  .lg{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-top:10px}.lg i{width:22px;border-top:2px dashed #9DB3AC}
+  .sc{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px -20px -20px;padding:18px 20px;border-top:1px solid var(--line);background:linear-gradient(120deg,#EDF3F0,#D3E2DC);border-radius:0 0 15px 15px;line-height:1.35}.sc b{display:block;font-weight:600}.sc span{font-size:14px;color:#4c5954}.sc strong{flex:none;font-size:52px;line-height:1;font-weight:600;letter-spacing:-.05em}.sc .tag{position:absolute;right:20px;top:-13px;font-style:normal;background:#fff;border:1px solid var(--line)}
+  .loop{grid-column:3/-1;grid-row:3;position:relative;height:46px;margin-top:10px;margin-left:calc((100% - var(--g))*.2778);margin-right:calc((100% - var(--g))*.2222);border:1.500px solid var(--sage);border-top:0;border-radius:0 0 16px 16px}.loop svg{position:absolute;left:-7.750px;top:-6px}.loop p{position:absolute;left:50%;bottom:-17px;translate:-50% 0;white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-size:14px;font-weight:500;line-height:1.5}
+  @media(max-width:1000px){.mp{grid-template-columns:minmax(0,1fr);max-width:600px;margin-inline:auto}.cap,.gi,.go,.core,.w,.loop{grid-column:1;grid-row:auto}.cap{margin:0 0 6px}.c1{order:1}.gi{order:2}.w1{order:3}.c3{order:4}.core{order:5}.w2{order:6}.c5{order:7}.go{order:8}.loop{order:9}
+    .w{height:36px;background:linear-gradient(var(--sage),var(--sage)) 50%/1.500px 100% no-repeat;margin-block:4px 12px}.w svg{display:none}.loop{height:auto;margin:12px 0 0;border:0}.loop svg{display:none}.loop p{position:static;translate:none;text-align:center;white-space:normal}}
+  @media(max-width:480px){.sc strong{font-size:42px}}
+</style>

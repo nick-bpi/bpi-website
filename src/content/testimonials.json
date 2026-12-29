@@ -1,0 +1,25 @@
+{
+  "title": "What owners say.",
+  "tail": "In their own words.",
+  "items": [],
+  "demoItems": [
+    {
+      "quote": "I open it with my first coffee. One number, one reason, one thing to do. Then I get on with my day.",
+      "name": "Maya Ortiz",
+      "role": "Owner, Copper Lantern Studio",
+      "logo": "demo/copper-lantern.svg"
+    },
+    {
+      "quote": "It's the first marketing tool I didn't need someone to explain to me.",
+      "name": "Leo Hart",
+      "role": "Owner, Plum Street Supply",
+      "logo": "demo/plum-street.svg"
+    },
+    {
+      "quote": "My manager and I look at the same list now. We stopped arguing about what comes first.",
+      "name": "Ana Reyes",
+      "role": "Owner, The Idle Fern",
+      "logo": "demo/idle-fern.svg"
+    }
+  ]
+}

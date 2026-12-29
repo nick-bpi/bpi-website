@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Converge from '../components/Converge.astro';
+import Closing from '../components/Closing.astro';
+import Icon from '../components/Icon.astro';
+import c from '../content/about.json';
+import site from '../content/site.json';
+const [a, b] = c.title.split(/ (?=for )/);
+---
+<Base title={c.metaTitle} description={c.metaDescription}>
+  <PageHero title={a} tail={b} text={c.intro} />
+  <section class="wrap s"><Converge />
+    <div class="t">{c.paragraphs.map((p) => <p>{p}</p>)}</div>
+    {site.showDraftNotes && c.draftNote && <p class="draft">Draft: {c.draftNote}</p>}</section>
+  <section class="wrap s"><h2 class="tt">How we work.</h2>
+    <div class="g">{c.principles.map((p, i) => <article class="rise" data-a><div class="v" aria-hidden="true">
+      {i === 0 && <div class="ui l"><p><span>Website score</span><b>73.6</b></p><p><span>Reviews answered</span><b>38%</b></p><p class="no"><span>Details that match</span><em>No data</em></p></div>}
+      {i === 1 && <div class="ui k"><i><Icon n="lock" /></i><div><b>Private to your business</b><span>Access by invitation</span></div></div>}
+      {i === 2 && <div class="ui l"><p><span>Visits from a creator link</span><b>128</b></p><p class="no"><span>Visitor names</span><em>Not stored</em></p><p class="no"><span>Internet addresses</span><em>Not stored</em></p></div>}
+      {i === 3 && <div class="ui l loc">{[['Harbor', 70.6], ['Old Town', 64.2], ['Riverside', 58.9]].map(([n, v]) => <p><span>{n}</span><u><s style={`width:${v}%`}></s></u><b>{v.toFixed(1)}</b></p>)}</div>}
+    </div><h3>{p.title}. <span>{p.text}</span></h3></article>)}</div><p class="fine">Names and numbers in the pictures are samples.</p></section>
+  <Closing />
+</Base>
+<style>
+  .s{padding-bottom:var(--sec)}.t{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(32px,5vw,72px);margin-top:48px;font-size:clamp(18px,1.600vw,22px);line-height:1.5;letter-spacing:-.012em}.t p:first-child{color:var(--muted)}.t p:last-child{font-weight:500}.draft{margin-top:32px}
+  .g{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{border:1px solid var(--line);border-radius:20px;overflow:hidden}h3{padding:22px 24px 28px;line-height:1.4}h3 span{color:var(--muted);font-weight:500}
+  .v{height:270px;margin:12px 12px 0;border-radius:12px;display:grid;place-items:center;padding:16px;background:radial-gradient(100% 90% at 80% 0,#D3E2DC,#0000 75%),#F1F5F3}
+  .l{width:min(380px,100%);padding:6px 20px;font-size:15px}.l p{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:13px 0}.l p+p{border-top:1px solid var(--line)}.l b{font-weight:600}.no span{color:var(--muted)}em{font-style:normal;font-size:13px;color:var(--muted);border:1px dashed #82918B;border-radius:99px;padding:3px 10px;white-space:nowrap}
+  .loc p{display:grid;grid-template-columns:84px 1fr 40px}u{height:8px;border-radius:4px;background:var(--raised);overflow:hidden}s{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#789B94,#48655F)}
+  .k{display:flex;gap:16px;align-items:center;padding:20px 28px 20px 20px}.k i{width:56px;height:56px;border-radius:16px;background:linear-gradient(140deg,#789B94,#48655F);color:#fff;display:grid;place-content:center}.k b{display:block;font-weight:600}.k span{color:var(--muted);font-size:15px}
+  .fine{color:var(--muted);font-size:14px;text-align:center;margin-top:16px}
+  @media(max-width:760px){.t,.g{grid-template-columns:1fr}}
+</style>
